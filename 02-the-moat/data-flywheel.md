@@ -109,3 +109,18 @@ ChatGPT and Copilot aren't on the grid: they read binders but don't check system
 2. **Own what a chat assistant can't:** live connections into coverholder systems, continuous checks after every endorsement or system change, the rule version behind each bound policy, and the resolution log the LMA coverholder audit scope and Lloyd's oversight now ask about.
 3. **Go to the coverholder side early.** Connect coverholders shared by several managing agents, so the network loop starts before the chat assistant becomes the habit.
 4. **Sell to the outcome, not the demo:** "zero policies bound against an out-of-date rule", reported to the board and the Lloyd's oversight team.
+
+---
+
+## Notes on the estimates
+
+**The three "% of value at risk" figures are judgements, not sourced numbers.** No one publishes how many insurer-coverholder pairs share one platform, so the 30-40% for adjacent expansion is an estimate. The evidence found (December 2026) supports "a minority":
+
+- **One coverholder, several insurers.** Lloyd's guidance says an approved coverholder may enter into multiple binding authority agreements with different managing agents ([Lloyd's](https://www.lloyds.com/market-resources/delegated-authorities/coverholders/welcome)). A coverholder can't run every insurer's platform at once. How many coverholders typically do this is still to test.
+- **Few insurers, many coverholders.** There were 57 managing agents at Lloyd's at 31 December 2025 ([Lloyd's](https://www.lloyds.com/about-lloyds/what-is-lloyds/the-lloyds-market)), and 3,015 approved coverholders, as cited by [V7 Labs](https://www.v7labs.com/blog/delegated-authority-insurance) from the Lloyd's 2025 Annual Report. That's dozens of coverholders per managing agent, across many countries.
+- **Mixed systems are the norm today.** Deloitte describes delegated business as still flowing through bordereaux files, inboxes, spreadsheets and manual reconciliation ([Deloitte](https://www.deloitte.com/ca/en/Industries/insurance/perspectives/intake-commercial-insurance-scaling-people-fixing-problem.html)). V7 Labs describes DA managers receiving bordereaux exported from each coverholder's own system, with column headings that vary from one to the next.
+- **The gap.** A 2026 Vertafore survey of US specialty insurance professionals found 70% use a policy administration system in daily work ([Vertafore](https://www.vertafore.com/sites/default/files/documents/mga-workforce-report-whitepaper-2026.pdf)). That shows most MGAs have *a* system, not whether it's the *same* system as their insurer's, which is the figure nobody publishes.
+
+**How to say it in class:** *"No one publishes this figure, so it's my estimate. Coverholders far outnumber managing agents, often hold binders from several of them, and delegated business still runs on spreadsheets and email, so shared platforms look like a minority. It's my top question to test with practitioners."*
+
+**To test with practitioners:** what share of a managing agent's coverholders use the same system as the managing agent, and how many coverholders hold binders from more than one managing agent.
