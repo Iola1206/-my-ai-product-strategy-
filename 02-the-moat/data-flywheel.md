@@ -38,7 +38,7 @@
 **What you capture today:** one insurer and its coverholders. Each connection into a coverholder's system (a rating spreadsheet, a policy admin system or a broker platform) is built as a reusable adapter for that system type.
 
 **How it compounds (the two-sided effect):**
-- *Coverholder side:* a coverholder commonly holds binders from several managing agents. Once it has connected and switched on sync for one insurer, connecting it for the next insurer costs almost nothing. Each insurer that joins makes PenSync cheaper and faster for every other insurer that shares coverholders.
+- *Coverholder side:* a Lloyd's coverholder may hold binders from several managing agents ([Lloyd's](https://www.lloyds.com/market-resources/delegated-authorities/coverholders/welcome)); how many typically do is still to test with practitioners. Once it has connected and switched on sync for one insurer, connecting it for the next insurer costs almost nothing. Each insurer that joins makes PenSync cheaper and faster for every other insurer that shares coverholders.
 - *System side:* each adapter built for one coverholder system works for every other coverholder on that system, whichever insurer brought it in.
 - *Market side (later, with consent):* anonymised drift and breach patterns by clause type and coverholder system, benchmarked across insurers. Nobody holds this today.
 
@@ -72,20 +72,24 @@ ChatGPT and Copilot aren't on the grid: they read binders but don't check system
 **Attacker:** OpenAI (ChatGPT Enterprise), with Microsoft Copilot close behind because many coverholders rate in Excel.
 **Vector:** reading the binder becomes free. An underwriter or DA analyst uploads the binder and endorsements and gets the authority rules as a checklist, with no new supplier. CBAA's machine-readable wordings make this easier still.
 **Time-to-threat:** now. It already works well enough for one-off use.
-**% of value at risk:** 15-20%. That's the extraction step and the "AI reads your binder" demo. It doesn't touch system connections, the rule-to-policy record or resolution workflow.
+**% of value at risk (estimate):** 15-20%. *Judgement, not sourced.* Reasoning: reading binders is one of five or so jobs PenSync does (read, confirm, connect to coverholder systems, check continuously, resolve and record), and the easiest to copy. A free assistant takes that one step, not the rest.
 
 ### 2. Vertical Competitor
 **Attacker:** V7 Labs (V7 Go).
 **Vector:** already used in the Lloyd's market to read binders and check bound risks against delegated authority parameters before binding. Adding "compare the coverholder's system rules with the binder" is a small step, and it already has customers across many insurers, so its network loop starts ahead of PenSync's.
 **Time-to-threat:** 6-12 months.
-**% of value at risk:** 40-50%. It would compete for the same buyer (the DA team) and the same correction data.
+**% of value at risk (estimate):** 40-50%. *Judgement, not sourced.* Reasoning: it sells to the same buyer (the DA team), checks against the same binder, and would collect the same correction data, so if it added a system-alignment check it would contest most of PenSync's value. Not all, because it would still need connections into each coverholder's system. Note: what we know of V7's DA work comes mainly from its own marketing content.
 **What data they have that we don't:** binders already read and checked for many Lloyd's market customers, plus their users' corrections, so their extraction accuracy and breach patterns start ahead of ours. What they don't have: coverholders' live system rules and the resolution history of mismatches.
 
 ### 3. Adjacent Expansion
 **Attacker:** MGA platforms (Guidewire, Novidea, Damco InsureEdge), helped by CBAA and the DA Core Data Record. Also Charles Taylor InsureTech, whose Tide and Authority Hub already hold bordereaux and binder data.
 **Vector:** take in machine-readable binder terms natively and enforce them in their own rating and issuance, then offer connectors or a coverholder portal to bring coverholders on other systems in.
 **Time-to-threat:** 12-24 months. CBAA final wordings and the data model are due in 2026, and adoption across the market will take longer.
-**% of value at risk:** 30-40%. That's the share of insurer-coverholder pairs that end up on one platform. It's low where coverholders run their own or mixed systems, which is PenSync's market.
+**% of value at risk (estimate):** 30-40%, meaning the share of insurer-coverholder pairs that might end up on one shared platform within 2-3 years. *Judgement: no published figure exists.* Evidence that it's a minority:
+- Lloyd's had 57 managing agents but over 3,000 approved coverholders at the end of 2025 ([Lloyd's](https://www.lloyds.com/about-lloyds/what-is-lloyds/the-lloyds-market); coverholder count as cited by [V7 Labs](https://www.v7labs.com/blog/delegated-authority-insurance) from the Lloyd's 2025 Annual Report), spread across many countries, so each managing agent deals with dozens of coverholders.
+- A Lloyd's coverholder may hold binding authority agreements with several different managing agents ([Lloyd's coverholder guidance](https://www.lloyds.com/market-resources/delegated-authorities/coverholders/welcome)), so it can't run each insurer's platform.
+- Delegated business still flows through bordereaux files, inboxes and spreadsheets with manual reconciliation ([Deloitte](https://www.deloitte.com/ca/en/Industries/insurance/perspectives/intake-commercial-insurance-scaling-people-fixing-problem.html)), which suggests mixed systems are the norm.
+**To test:** ask DA managers what share of their coverholders use the same system as them (also a Module 1 kill criterion).
 **Their distribution advantage:** they're already installed as the policy admin or bordereaux system at the carriers and MGAs, with procurement, security approval and data already in place. Authority checking becomes one more module sold to an existing customer, with no new supplier to approve.
 
 ---
