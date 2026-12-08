@@ -53,5 +53,15 @@ The headline score of 2 is the score at launch (first pilot), consistent with th
 ## Top Vulnerability
 Reading binders is becoming a commodity (ChatGPT plus CBAA), and platforms such as InsureEdge, Guidewire and V7 check authority natively, so PenSync only wins where carriers and coverholders use *different* systems and must own the resolution history before an incumbent does.
 
+**Why the problem is still worth solving: what it costs when business written outside authority isn't caught in time**
+
+| Case | What happened | Cost | How PenSync would catch it earlier |
+|---|---|---|---|
+| MGA binds Lloyd's underwriters on the wrong basis of cover ([Lockton, 2026](https://global.lockton.com/gb/en/news-insights/5-common-claim-trends-for-mgas-and-how-to-mitigate-them); parties not named) | An E&O policy for US film companies was bound on a loss-occurring basis instead of claims-made. The error surfaced only when a class action was notified. | Over USD 8m in damages plus about USD 2m in legal costs | "Claims-made only" becomes a confirmed rule; a coverholder system allowing loss-occurring cover is flagged before binding, or the policy is referred at binding |
+| *Star Insurance Co. v. A.M. Skier Agency* ([E.D. Mich., 2009](https://law.justia.com/cases/federal/district-courts/michigan/miedce/2:2007cv11069/219262/35/)) | An agency bound a workers' compensation policy without following the insurer's guidelines on disclosed aircraft use. A company plane later crashed. | USD 572,773.53 judgment against the agency | "Aircraft exposure = refer" becomes a rule the coverholder's system enforces, so the risk goes to the underwriter instead of being bound |
+| Lloyd's market ([Insurance Journal, Oct 2024](https://www.insurancejournal.com/magazines/mag-features/2024/10/21/797417.htm)) | Lloyd's said poor delegated business arrangements were a key cause of worsening loss ratios between 2013 and 2019. | Market-wide deterioration in loss ratios | Continuous alignment checks replace discovery at the bordereau or audit |
+
+Neither case source states what caused the error, so these show the cost of binding outside the rules rather than proof that misaligned system rules were the cause.
+
 ## Confidence Level
 **M.** The broader problem (business written outside authority, found late) is documented by Lloyd's, the FCA and reported cases. That misaligned coverholder system rules are a common cause is a hypothesis still to test with practitioners.
