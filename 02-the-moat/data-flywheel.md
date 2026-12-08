@@ -79,12 +79,14 @@ ChatGPT and Copilot aren't on the grid: they read binders but don't check system
 **Vector:** already used in the Lloyd's market to read binders and check bound risks against delegated authority parameters before binding. Adding "compare the coverholder's system rules with the binder" is a small step, and it already has customers across many insurers, so its network loop starts ahead of PenSync's.
 **Time-to-threat:** 6-12 months.
 **% of value at risk:** 40-50%. It would compete for the same buyer (the DA team) and the same correction data.
+**What data they have that we don't:** binders already read and checked for many Lloyd's market customers, plus their users' corrections, so their extraction accuracy and breach patterns start ahead of ours. What they don't have: coverholders' live system rules and the resolution history of mismatches.
 
 ### 3. Adjacent Expansion
 **Attacker:** MGA platforms (Guidewire, Novidea, Damco InsureEdge), helped by CBAA and the DA Core Data Record. Also Charles Taylor InsureTech, whose Tide and Authority Hub already hold bordereaux and binder data.
 **Vector:** take in machine-readable binder terms natively and enforce them in their own rating and issuance, then offer connectors or a coverholder portal to bring coverholders on other systems in.
 **Time-to-threat:** 12-24 months. CBAA final wordings and the data model are due in 2026, and adoption across the market will take longer.
 **% of value at risk:** 30-40%. That's the share of insurer-coverholder pairs that end up on one platform. It's low where coverholders run their own or mixed systems, which is PenSync's market.
+**Their distribution advantage:** they're already installed as the policy admin or bordereaux system at the carriers and MGAs, with procurement, security approval and data already in place. Authority checking becomes one more module sold to an existing customer, with no new supplier to approve.
 
 ---
 
