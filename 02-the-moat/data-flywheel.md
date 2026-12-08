@@ -3,66 +3,101 @@
 > Score each loop 1-5. Your weakest loop is where competitors attack first.
 > The four loops below are the M2 starting point - adapt if your product has 2 or 6 loops instead of 4.
 
+**Product:** PenSync, authority alignment for delegated authority (see [`01-the-bet/`](../01-the-bet/)).
+**Scoring basis:** as PenSync would stand at first pilot (one insurer, its coverholders), the same basis as the Module 1 diagnostic. Today, with no customers, every loop is literally 1.
+
 ## Flywheel Loops
 
 | Loop | What It Measures | Score 1 | Score 5 | Score |
 |------|------------------|---------|---------|-------|
-| **Correction** | Do users fix AI outputs? Is that signal captured and reused? | No capture | Automated retraining | __/5 |
-| **Preference** | Does the product learn individual / team preferences over time? | Stateless | Deep personalization | __/5 |
-| **Domain Context** | Does usage in one area improve quality in adjacent areas? | Siloed | Cross-domain transfer | __/5 |
-| **Network** | Does each new user / team make the product better for everyone? | Isolated | Strong network effects | __/5 |
+| **Correction** | Do users fix AI outputs? Is that signal captured and reused? | No capture | Automated retraining | 3/5 |
+| **Preference** | Does the product learn individual / team preferences over time? | Stateless | Deep personalization | 2/5 |
+| **Domain Context** | Does usage in one area improve quality in adjacent areas? | Siloed | Cross-domain transfer | 3/5 |
+| **Network** | Does each new user / team make the product better for everyone? | Isolated | Strong network effects | 2/5 |
 
-### Correction Loop - __/5
-**What you capture today:**
-**How it compounds:**
+### Correction Loop - 3/5
+**What you capture today:** two kinds of correction, both made by a named person as part of the job, not as extra feedback work.
+1. *Rule confirmation:* for every rule the AI extracts from a binder or endorsement, the DA analyst accepts, edits or rejects it. PenSync stores the AI version, the confirmed version, the clause it came from and the clause type (limit, territory, class, referral trigger, mandate of lead security, and so on).
+2. *Mismatch resolution:* for every flagged mismatch, the manager records which side was wrong (coverholder system, binder, or neither) and why: real misalignment, data error or false alarm. They also record what happened to policies already bound.
 
-### Preference Loop - __/5
-**What you capture today:**
-**How it compounds:**
+**How it compounds:** confirmed rules become the golden dataset and regression evals (Module 4). Every model or prompt change must beat the last version on it before release. Frequent misreads by clause type become new prompt examples and parsing rules, so the misread rate falls clause type by clause type. False-alarm reasons tune the mismatch checks. **Not a 4:** retraining is deliberately never automatic. A wrong authority rule causes a breach, so every change is reviewed by a person and tested against the eval set first.
 
-### Domain Context Loop - __/5
-**What you capture today:**
-**How it compounds:**
+### Preference Loop - 2/5
+**What you capture today:** settings for each insurer: how material a mismatch must be before it alerts, which clause types the insurer allows to sync automatically and which always need a person, and who each change goes to (DA manager, authorised underwriter, compliance). For each coverholder, PenSync stores how its system's fields map to binder terms.
 
-### Network Loop - __/5
-**What you capture today:**
-**How it compounds:**
+**How it compounds:** repeated decisions show each insurer's real tolerance. If an insurer always closes a type of mismatch as immaterial, PenSync suggests lowering its priority, and a person confirms the change. Alerts get quieter and more trusted. **Deliberately capped:** the binder is the contract. PenSync must never "learn" to accept business written outside authority because a team keeps waving it through. Learned preferences can only change how prominent an alert is, never whether something counts as a breach.
 
-**Total Flywheel Score: __/20**
-**Weakest Loop:**
-**Fix for weakest loop:**
+### Domain Context Loop - 3/5
+**What you capture today:** rules, misreads and mismatches tagged by clause type, class of business, territory and wording family (including the LMA's standard binding authority wordings).
+
+**How it compounds:** binders share structure across classes. A clause type learnt on property binders (territorial limits, maximum sum insured, referral triggers) carries over to casualty and specialty binders. As the market adopts the LMA's 400+ revised CBAA wordings and the DA Core Data Record, more binders share standard clauses, so learning on one transfers to all. Mismatch history then gives each coverholder and class a drift profile, so checks run more often where drift is likely (for example, straight after an endorsement or a coverholder system upgrade).
+
+### Network Loop - 2/5
+**What you capture today:** one insurer and its coverholders. Each connection into a coverholder's system (a rating spreadsheet, a policy admin system or a broker platform) is built as a reusable adapter for that system type.
+
+**How it compounds (the two-sided effect):**
+- *Coverholder side:* a coverholder commonly holds binders from several managing agents. Once it has connected and switched on sync for one insurer, connecting it for the next insurer costs almost nothing. Each insurer that joins makes PenSync cheaper and faster for every other insurer that shares coverholders.
+- *System side:* each adapter built for one coverholder system works for every other coverholder on that system, whichever insurer brought it in.
+- *Market side (later, with consent):* anonymised drift and breach patterns by clause type and coverholder system, benchmarked across insurers. Nobody holds this today.
+
+**Why only 2:** at first pilot there's one insurer, so the coverholder-side effect hasn't started, and pooling across insurers is untested (Module 1 kill criteria and open questions).
+
+**Total Flywheel Score: 10/20**
+**Weakest Loop:** Network (2/5), tied with Preference. Network is the one that matters: Preference is capped on purpose, while Network is the loop a competitor with more customers (V7 Labs, an MGA platform) could win first.
+**Fix for weakest loop:** pick pilots for overlap, not size. Start with a managing agent whose coverholders also hold binders from other managing agents, and make the coverholder connection carrier-neutral: one coverholder approval and one adapter serve every insurer it writes for. **Leading metric:** share of connected coverholders linked to 2 or more insurers (target 30% by the third insurer). **Lagging metric:** time and cost to onboard a coverholder that's already connected compared with a new one.
+
+---
+
+## Competitive Position
+
+**Axis 1 (horizontal): when the authority check happens.** After binding (bordereaux, audit), or before binding (in the coverholder's system).
+**Axis 2 (vertical): which systems it works across.** One platform shared by carrier and coverholder, or carriers and coverholders on different systems.
+
+| | **One shared platform** | **Different systems** |
+|---|---|---|
+| **Before binding** | Guidewire, Novidea, Damco InsureEdge ("real-time binder compliance") | **PenSync** (checks the coverholder's live configuration against the confirmed binder). V7 Labs nearby: checks individual risks against DA parameters at the document level |
+| **After binding** | Platform bordereaux modules | Brisc, Scrub AI, FurtherAI, Pinion Sarrus (clean and reconcile bordereaux after the fact) |
+
+ChatGPT and Copilot aren't on the grid: they read binders but don't check systems or hold a record.
+
+**Placement:** PenSync takes the top-right square. It prevents breaches before binding, across different systems, at the level of system configuration rather than individual risks. **Positioning line:** *"Your bordereaux tool tells you what went wrong last month. PenSync makes sure your coverholder's system can't get it wrong tomorrow."* **What would close the square:** V7 Labs moving from checking documents to checking coverholder system configuration, or the platforms opening to coverholders on other systems via the DA Core Data Record.
 
 ---
 
 ## Encroachment Threat Assessment
 
 ### 1. Platform Encroachment
-**Attacker:**
-**Vector:**
-**Time-to-threat:**
-**% of value at risk:**
+**Attacker:** OpenAI (ChatGPT Enterprise), with Microsoft Copilot close behind because many coverholders rate in Excel.
+**Vector:** reading the binder becomes free. An underwriter or DA analyst uploads the binder and endorsements and gets the authority rules as a checklist, with no new supplier. CBAA's machine-readable wordings make this easier still.
+**Time-to-threat:** now. It already works well enough for one-off use.
+**% of value at risk:** 15-20%. That's the extraction step and the "AI reads your binder" demo. It doesn't touch system connections, the rule-to-policy record or resolution workflow.
 
 ### 2. Vertical Competitor
-**Attacker:**
-**Vector:**
-**Time-to-threat:**
-**% of value at risk:**
+**Attacker:** V7 Labs (V7 Go).
+**Vector:** already used in the Lloyd's market to read binders and check bound risks against delegated authority parameters before binding. Adding "compare the coverholder's system rules with the binder" is a small step, and it already has customers across many insurers, so its network loop starts ahead of PenSync's.
+**Time-to-threat:** 6-12 months.
+**% of value at risk:** 40-50%. It would compete for the same buyer (the DA team) and the same correction data.
 
 ### 3. Adjacent Expansion
-**Attacker:**
-**Vector:**
-**Time-to-threat:**
-**% of value at risk:**
+**Attacker:** MGA platforms (Guidewire, Novidea, Damco InsureEdge), helped by CBAA and the DA Core Data Record. Also Charles Taylor InsureTech, whose Tide and Authority Hub already hold bordereaux and binder data.
+**Vector:** take in machine-readable binder terms natively and enforce them in their own rating and issuance, then offer connectors or a coverholder portal to bring coverholders on other systems in.
+**Time-to-threat:** 12-24 months. CBAA final wordings and the data model are due in 2026, and adoption across the market will take longer.
+**% of value at risk:** 30-40%. That's the share of insurer-coverholder pairs that end up on one platform. It's low where coverholders run their own or mixed systems, which is PenSync's market.
 
 ---
 
 ## 90-Day Encroachment Plan
 
 *Your partner played the Big Tech attacker. What was their plan to kill you?*
+*(Drafted from the Module 1 attacker, OpenAI. Replace with your partner's plan from the session if it differed.)*
 
-**Attacker:**
-**Attack vector (target the weakest loop):**
-**Weeks 1-4 - what they ship:**
-**Weeks 5-8 - how they poach users:**
-**Weeks 9-12 - why users don't come back:**
+**Attacker:** OpenAI, ChatGPT Enterprise.
+**Attack vector (target the weakest loop):** Network. Win the DA teams first, one managing agent at a time, before PenSync connects shared coverholders. An insurer that already has "good enough" binder reading free in its enterprise licence never starts the PenSync pilot that would bring its coverholders in.
+**Weeks 1-4 - what they ship:** a ready-made "binder analyst" agent for insurers. It connects to SharePoint and email, reads binders and endorsements, outputs an authority checklist, and compares it with a coverholder's uploaded rating sheet on request.
+**Weeks 5-8 - how they poach users:** it's bundled into existing enterprise licences at no extra cost. Demos at London Market events and on LinkedIn show "binder to checklist in 30 seconds", and DA analysts start using it for every new binder and endorsement.
+**Weeks 9-12 - why users don't come back:** the checklist becomes the team's habit and lives in their files. One-off comparisons feel good enough, so the case for a dedicated tool weakens before anyone sees what a one-off check misses: it doesn't watch the coverholder's live system, record which rule version each policy was bound under, or keep audit evidence.
 **Your defense:**
+1. **Don't compete on reading.** Accept rules from ChatGPT, CBAA data or a person as inputs. PenSync's job starts after reading: a person confirms the rule, it's versioned, and it's checked against the coverholder's live system.
+2. **Own what a chat assistant can't:** live connections into coverholder systems, continuous checks after every endorsement or system change, the rule version behind each bound policy, and the resolution log the LMA coverholder audit scope and Lloyd's oversight now ask about.
+3. **Go to the coverholder side early.** Connect coverholders shared by several managing agents, so the network loop starts before the chat assistant becomes the habit.
+4. **Sell to the outcome, not the demo:** "zero policies bound against an out-of-date rule", reported to the board and the Lloyd's oversight team.
