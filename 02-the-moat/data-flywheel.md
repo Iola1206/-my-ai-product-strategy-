@@ -8,12 +8,14 @@
 
 ## Flywheel Loops
 
-| Loop | What It Measures | Score 1 | Score 5 | Score |
-|------|------------------|---------|---------|-------|
-| **Correction** | Do users fix AI outputs? Is that signal captured and reused? | No capture | Automated retraining | 3/5 |
-| **Preference** | Does the product learn individual / team preferences over time? | Stateless | Deep personalization | 2/5 |
-| **Domain Context** | Does usage in one area improve quality in adjacent areas? | Siloed | Cross-domain transfer | 3/5 |
-| **Network** | Does each new user / team make the product better for everyone? | Isolated | Strong network effects | 2/5 |
+| Loop | What It Measures | Score 1 | Score 5 | Score (first pilot) | Target (2-3 years) |
+|------|------------------|---------|---------|-------|-------|
+| **Correction** | Do users fix AI outputs? Is that signal captured and reused? | No capture | Automated retraining | 3/5 | 4/5 (capped: a person approves every change) |
+| **Preference** | Does the product learn individual / team preferences over time? | Stateless | Deep personalization | 2/5 | 3/5 (capped: never learns to tolerate breaches) |
+| **Domain Context** | Does usage in one area improve quality in adjacent areas? | Siloed | Cross-domain transfer | 3/5 | 4/5 |
+| **Network** | Does each new user / team make the product better for everyone? | Isolated | Strong network effects | 2/5 | 4/5 |
+
+**Deliberate caps:** Correction stops at 4 and Preference at 3 on purpose. In delegated authority, a wrong rule causes a breach, so a person must test and approve every change (no automated retraining), and PenSync may learn how to *present* alerts but never *whether* something counts as a breach. If users keep overriding the same flag, PenSync escalates it to the authorised underwriter (fix the coverholder's system, or agree an endorsement) instead of learning to stay quiet.
 
 ### Correction Loop - 3/5
 **What you capture today:** two kinds of correction, both made by a named person as part of the job, not as extra feedback work.
@@ -42,7 +44,7 @@
 
 **Why only 2:** at first pilot there's one insurer, so the coverholder-side effect hasn't started, and pooling across insurers is untested (Module 1 kill criteria and open questions).
 
-**Total Flywheel Score: 10/20**
+**Total Flywheel Score: 10/20 at first pilot (target 15/20)**
 **Weakest Loop:** Network (2/5), tied with Preference. Network is the one that matters: Preference is capped on purpose, while Network is the loop a competitor with more customers (V7 Labs, an MGA platform) could win first.
 **Fix for weakest loop:** pick pilots for overlap, not size. Start with a managing agent whose coverholders also hold binders from other managing agents, and make the coverholder connection carrier-neutral: one coverholder approval and one adapter serve every insurer it writes for. **Leading metric:** share of connected coverholders linked to 2 or more insurers (target 30% by the third insurer). **Lagging metric:** time and cost to onboard a coverholder that's already connected compared with a new one.
 
