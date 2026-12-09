@@ -19,6 +19,14 @@
 - **Why not Ready:** there's no abstraction layer and no eval yet, so we can't *prove* a switch is safe. In a breach-prevention product, an unproven switch is as risky as no switch.
 - **Target:** Ready before the first pilot. Two providers pass the eval, one of them can be hosted in the UK, and switching is a configuration change.
 
+## Path to 48-hour swap readiness
+
+| When | Action | Done when |
+|---|---|---|
+| **This week** | **Build the one door.** Move every AI call in the prototype behind a single function, put the prompts in one versioned file, and fix the output as a JSON schema (rule, clause reference, clause type, confidence). | No code outside that function calls a provider directly. |
+| **This month** | **Build the test.** Create the 20-binder test set from the Module 1 kill criteria, with rules confirmed by hand, and score Claude against it by clause type. Then run the same set on a second provider (OpenAI or Google Gemini). | Both providers have an accuracy score per clause type, and the 90% bar is checked automatically. |
+| **This quarter** | **Make switching a setting.** Add routing (machine-readable CBAA binders skip the AI, simple fields go to a cheap model, complex wording to the strongest), add an open-weight model that can be hosted in the UK, and rehearse a full switch. | A rehearsed switch to the backup provider passes the test set in under 48 hours. Portability moves from Partial to Ready, before the first pilot. |
+
 ## If Anthropic doubles pricing tomorrow:
 **Impact is small by design.** Extraction runs once per binder or endorsement, not per policy, so the AI is a small share of cost per insurer (to be quantified in Module 3's cost curve).
 
