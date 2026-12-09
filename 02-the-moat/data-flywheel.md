@@ -97,18 +97,20 @@ ChatGPT and Copilot aren't on the grid: they read binders but don't check system
 ## 90-Day Encroachment Plan
 
 *Your partner played the Big Tech attacker. What was their plan to kill you?*
-*(Drafted from the Module 1 attacker, OpenAI. Replace with your partner's plan from the session if it differed.)*
+*(Breakout run December 2026. The most dangerous plan came from Microsoft, because it's already installed on both sides of the binder: insurers and coverholders.)*
 
-**Attacker:** OpenAI, ChatGPT Enterprise.
-**Attack vector (target the weakest loop):** Network. Win the DA teams first, one managing agent at a time, before PenSync connects shared coverholders. An insurer that already has "good enough" binder reading free in its enterprise licence never starts the PenSync pilot that would bring its coverholders in.
-**Weeks 1-4 - what they ship:** a ready-made "binder analyst" agent for insurers. It connects to SharePoint and email, reads binders and endorsements, outputs an authority checklist, and compares it with a coverholder's uploaded rating sheet on request.
-**Weeks 5-8 - how they poach users:** it's bundled into existing enterprise licences at no extra cost. Demos at London Market events and on LinkedIn show "binder to checklist in 30 seconds", and DA analysts start using it for every new binder and endorsement.
-**Weeks 9-12 - why users don't come back:** the checklist becomes the team's habit and lives in their files. One-off comparisons feel good enough, so the case for a dedicated tool weakens before anyone sees what a one-off check misses: it doesn't watch the coverholder's live system, record which rule version each policy was bound under, or keep audit evidence.
+**Attacker:** Microsoft, Head of Product for Microsoft 365 Copilot in financial services.
+**Attack vector (target the weakest loop):** Network. PenSync needs several insurers sharing coverholders before its network compounds. Microsoft doesn't need a network: binders sit in SharePoint, coverholders' rating sheets are in Excel, and underwriters work in Outlook and Teams, on both sides.
+**Weeks 1-4 - what they ship:** a "Delegated Authority agent" in Copilot. It extracts authority rules from a binder in SharePoint, highlights every cell in a coverholder's Excel rating sheet that breaks them, and sends each mismatch to the underwriter in Teams. No new supplier, no security review, included in the existing licence.
+**Weeks 5-8 - how they poach users:** go to the coverholders directly with a "binder check" button in Excel that runs before binding. Both sides of PenSync's network are now on Microsoft without agreeing to connect to anything. Demos at the LMA and with large brokers spread it by word of mouth.
+**Weeks 9-12 - why users don't come back:** the check runs inside Excel and Teams, so it becomes how work is done. The mismatch history sits in the customer's own SharePoint, and PenSync's business case has to beat "zero extra cost", so the pilot never starts and the network never forms.
 **Your defense:**
-1. **Don't compete on reading.** Accept rules from ChatGPT, CBAA data or a person as inputs. PenSync's job starts after reading: a person confirms the rule, it's versioned, and it's checked against the coverholder's live system.
-2. **Own what a chat assistant can't:** live connections into coverholder systems, continuous checks after every endorsement or system change, the rule version behind each bound policy, and the resolution log the LMA coverholder audit scope and Lloyd's oversight now ask about.
-3. **Go to the coverholder side early.** Connect coverholders shared by several managing agents, so the network loop starts before the chat assistant becomes the habit.
-4. **Sell to the outcome, not the demo:** "zero policies bound against an out-of-date rule", reported to the board and the Lloyd's oversight team.
+1. **Copilot checks a file; PenSync checks the truth.** Copilot reads whatever document it's pointed at and can't tell whether it's the current binder, whether a later endorsement changed it, or whether a person confirmed the rules. PenSync holds one confirmed, versioned set of authority rules, updated the moment an endorsement is agreed, so every check on either side runs against the current binder.
+2. **Reach beyond spreadsheets.** Many coverholders rate and bind in their own policy admin systems or broker platforms, not Excel. PenSync connects to those; a file-based assistant can't.
+3. **Provable, not just convenient.** PenSync records which rule version applied to each bound policy and how every mismatch was resolved, in one place. That's the evidence the LMA coverholder audit, Lloyd's oversight and the FCA ask for; mismatch messages scattered across Teams and SharePoint aren't.
+4. **Don't compete on convenience or reading.** Accept rules extracted by Copilot or ChatGPT as an input, and connect first to coverholders shared by several insurers so the network starts before the habit forms.
+
+**Honest verdict:** the attack exposes a real crack. Where both sides already live in Microsoft 365 and the coverholder rates in Excel, Copilot is a serious threat. PenSync's moat holds where binders change often, where coverholders run other systems, and where proof matters to auditors and regulators.
 
 ---
 
