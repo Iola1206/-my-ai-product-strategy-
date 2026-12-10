@@ -1,4 +1,11 @@
 # Cost Curve & Pricing Strategy
+## Packaging decision
+
+| Leader | Filler | Killer | Killer usage % | Bundle or add-on |
+|---|---|---|---|---|
+| Binder terms loaded straight into the coverholder's system, with every risk checked within authority before it's bound | Plain-English mismatch notes, one-page binder summary, audit pack for coverholder audits and Lloyd's reviews | Back-book review: checking past risk and premium bordereaux against the binder for risks already written outside authority | ~15–25% of customers a year (estimate, to test with practitioners) | Add-on, priced per binder-year reviewed |
+
+**Rationale:** The back-book review is needed only when something triggers it (an audit, remediation, taking over a book, onboarding), and it reads far more data than the daily checks. Usage is well under the 70% threshold, so bundling would make every customer pay for work only some need. If usage proves higher than 70% (for example, if most customers run one at onboarding), include one review in the setup fee and charge for repeat reviews.
 
 ## Cost Model
 
