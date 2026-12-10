@@ -8,6 +8,25 @@
 **Rationale:** The back-book review is needed only when something triggers it (an audit, remediation, taking over a book, onboarding), and it reads far more data than the daily checks. Usage is well under the 70% threshold, so bundling would make every customer pay for work only some need. If usage proves higher than 70% (for example, if most customers run one at onboarding), include one review in the setup fee and charge for repeat reviews.
 
 ## Cost Model
+# Margin Calculator, Module 3
+
+## Inputs
+- Avg requests/user/month: 100
+- Blended cost/request: $0.05
+- Revenue/user/month: $400
+- Non-AI COGS/user/month: $70
+
+## Current Margin
+- AI COGS/user: $5.00
+- Total COGS/user: $75.00
+- Gross margin: 81.3% ($325.00/user)
+
+## Stress Test
+| Scenario | AI COGS | Margin |
+|----------|---------|--------|
+| 3x Cost  | $15.00 | 78.8% ($315.00) |
+| 2x Usage | $10.00 | 80.0% ($320.00) |
+
 
 | Cost Category | Per-User/Month | Notes |
 |--------------|----------------|-------|
