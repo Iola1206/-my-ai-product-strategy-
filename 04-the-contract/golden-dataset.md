@@ -134,18 +134,101 @@ Every rule reading has correction buttons: "wrong value", "wrong clause", "misse
 | Users correct & override outputs? | **Y** | The underwriter can correct any rule reading using "wrong value", "wrong clause", "missed endorsement" or "wrong class mapping". Dismissing a discrepancy flag requires a reason ("not a breach", "already fixed", "binder being endorsed") and is logged for audit. |
 | Corrections feed back into the model / dataset? | **Y** | Each correction is logged and added to the golden dataset as a new test case, feeding the Correction loop. Dismissals never teach PenSync to stop flagging a rule; the flag stays until the binder or the system actually changes. |
 
-
 ## Reliability Contract
 
-| Metric | Target | Measurement | Alert Threshold |
-|--------|--------|-------------|-----------------|
-| Accuracy | | | |
-| Hallucination rate | | | |
-| Latency (p95) | | | |
-| Drift velocity | | | |
+**What PenSync promises:** every result names its source (binder clause or endorsement, coverholder system setting, binder version and date checked); PenSync never gives an "all clear" it cannot fully back up; and when it is unsure, it says so and sends the decision to a person.
+
+| Metric | Target | Measurement | Alert threshold | Consequence |
+|---|---|---|---|---|
+| Accuracy | 93% rule-reading accuracy per clause type, plus zero missed high-severity discrepancies | Weekly and before every release · golden dataset · Rule + calibrated LLM judges · live underwriter correction rate | Below 90% on any clause type, or any missed high-severity discrepancy | Human queue + page on-call · release blocked |
+| Hallucination rate | Below 1% of rule readings contain invented content | Automatic source check on every reading · weekly golden dataset run | Above 1% weekly, or any invented rule reaching underwriter approval | Auto-rollback + gold-set audit |
+| Latency (p95) | Time to flag under 1 hour · reading time under 10 minutes | Continuous production monitoring (e.g. Datadog), per coverholder connection | Time to flag over 4 hours, or no successful check for 4 hours · reading time stays above 30 minutes for a continuous hour | Page on-call (e.g. PagerDuty) · out-of-date results shown as "Not checked" |
+| Drift velocity | Accuracy falling by less than 0.5% a week (rolling 4 weeks) | 4-week rolling trend per clause type · golden dataset + live correction rate | Falling by more than 1% a week over 4 weeks on any clause type | Gold-set audit |
+
+### Accuracy
+
+How often PenSync reads a binder or endorsement clause into the correct rule first time, before the underwriter confirms it.
+
+| Field | Value |
+|---|---|
+| **Target** | 93% rule-reading accuracy per clause type, plus zero missed high-severity discrepancies |
+| **Alert threshold** | Below 90% on any clause type (the bar in `02-the-moat/kill-switch.md`, Eval row), or any missed high-severity discrepancy |
+| **Measurement** | Weekly and before every release, against the golden dataset (20 rows now, ~150 at v1). Rule judges for structured fields; LLM judge for explanations, calibrated against a DA underwriter. Plus the live underwriter correction rate by clause type, measured when new binders and endorsements are confirmed. |
+| **Consequence** | **Human queue + page on-call.** New readings for the affected clause type move from one-click approval to full underwriter review until accuracy recovers. Rules already confirmed are unaffected, and automatic checks continue. The PenSync team is alerted, and a release that fails is blocked. |
+
+**Why the alert threshold is per clause type: an example**
+
+| Clause type | Clauses read | Read correctly | Accuracy |
+|---|---|---|---|
+| Territory | 60 | 59 | 98% |
+| Standard limits | 30 | 29 | 97% |
+| Conditional limits (e.g. £4m for properties over 50 years old) | 10 | 7 | **70%** |
+| **Overall** | **100** | **95** | **95%** |
+
+The overall 95% is above the 93% target, so a single average would say "all fine". But conditional limits are at 70%: 3 in 10 read wrongly, on exactly the clauses where breaches hide (golden rows 8 and 9). Because accuracy is measured per clause type, 70% is below the 90% alert threshold, so the alarm fires for conditional limits only: new conditional limit readings go to full underwriter review, the PenSync team is alerted, and a failing release is blocked. Territory and standard limits keep one-click approval.
+
+70% is never accepted. It is caught because accuracy is measured per clause type. Likely causes of a drop: harder wording, a binder format PenSync hasn't seen before, or an unannounced update to the AI provider's model.
+
+### Hallucination rate
+
+How often PenSync confidently invents something that is not in the binder: a limit figure, a clause number, an endorsement that was never issued, or wording the binder doesn't contain. (A misreading of real wording is an Accuracy error, not a hallucination.)
+
+| Field | Value |
+|---|---|
+| **Target** | Below 1% of rule readings contain invented content |
+| **Alert threshold** | Above 1% on the weekly run, or any invented rule reaching underwriter approval without being blocked |
+| **Measurement** | Every reading: an automatic check that each rule's quoted clause and figures exist in the binder or endorsement. Weekly: golden dataset run, with the LLM judge checking for invented content. |
+| **Consequence** | **Auto-rollback + gold-set audit.** Return to the last good model and prompt version, then re-run the golden dataset to find the cause. Any reading whose source can't be found is blocked and sent to the underwriter as "not confident" (Tier 3). Confirmed rules are unaffected. |
+
+**Principle:** PenSync can't state a rule it can't point to in the binder. (Air Canada: the AI's promises are the company's promises.)
+
+### Latency (p95)
+
+**p95** is the time that 95 out of every 100 requests finish within; the slowest 5 take longer. It is used instead of the average because an average hides the slowest waits.
+
+PenSync is not a chat tool, so the latency that carries risk is **time to flag**: the gap between a mismatch appearing and PenSync flagging it, during which a coverholder could bind business outside its authority. **Reading time** is how long PenSync takes to read one binder or endorsement into proposed rules; it is measured across all binders and endorsements read, not one.
+
+| Field | Value |
+|---|---|
+| **Target** | Time to flag: p95 under 1 hour. Reading time: p95 under 10 minutes per binder or endorsement. |
+| **Alert threshold** | Time to flag above 4 hours, or any coverholder connection with no successful check for 4 hours. Reading time: p95 stays above 30 minutes for a continuous hour (a single slow binder is a spike, not a problem; a full hour of slow reading across many binders means something is wrong). |
+| **Measurement** | Continuous production monitoring (e.g. Datadog), per coverholder connection: time of last successful check, time to flag, and reading time per document, checked every 30 minutes. |
+| **Consequence** | **Page on-call** (e.g. via PagerDuty). Any coverholder whose data is out of date shows "Not checked: data out of date" instead of its last result, so no false "all clear" is shown (Confidence UX, Tier 3 hard rules; partner coverage gap #1). |
+
+### Drift velocity
+
+How fast quality slides over time. The Accuracy alarm catches a big drop; drift catches a slow slide before it reaches 90%. Drift is usually caused by the world changing, not the model: new LMA model wordings, a carrier changing its binder template, or a coverholder renaming system fields.
+
+| Field | Value |
+|---|---|
+| **Target** | Accuracy falling by less than 0.5% a week, over a rolling 4 weeks |
+| **Alert threshold** | Falling by more than 1% a week over 4 weeks, on any clause type |
+| **Measurement** | 4-week rolling trend, per clause type, from the weekly golden dataset run and the live underwriter correction rate (new wording appears first in real use, not in the golden dataset). |
+| **Consequence** | **Gold-set audit, not rollback** (the old model hasn't seen the new wording either). Review recent underwriter corrections, find the new wording or format causing the slide, add those cases to the golden dataset, then fix and re-test. If accuracy also falls below 90%, the Accuracy consequence applies too. |
+
+**Principle:** a static golden dataset goes stale. Drift shows when the world has moved on, and underwriter corrections show where (`02-the-moat/data-flywheel.md`, Correction loop).
 
 ## HITL Architecture
-<!-- When does a human step in? What's the escalation path? -->
+
+| Field | Design |
+|---|---|
+| **Trigger: when does a person step in?** | **1. Any discrepancy** between the binder (including endorsements) and the coverholder's system.<br>**2. Every new binder or endorsement reading:** one-click approval when confident (>90%); full review when uncertain (50–90%); set by hand when not confident (<50%).<br>**3. Any alarm** from the reliability contract.<br>**No trigger on the happy path:** checks that match go through automatically, with sources named. |
+| **Reviewer: who reviews?** | **Routed by issue to a team queue, not one person**, so cover doesn't depend on anyone's leave:<br>• **Coverholder team:** their system is set up wrong (re-keying error, missed endorsement, missing field).<br>• **Insurer's underwriter:** binder readings, unclear wording, or a binder that needs an endorsement.<br>• **PenSync on-call:** reliability alarms.<br>Ranked by risk: system allows **more** than the binder = high priority; **less** = low priority. Each queue has a named backup. A high-priority flag not picked up within 1 working day escalates to the insurer's DA oversight manager. |
+| **Feedback loop: do corrections feed back?** | **Yes.** Every underwriter correction ("wrong value", "wrong clause", "missed endorsement", "wrong class mapping") is logged and added to the golden dataset as a new test case at the weekly gold-set audit. When 5 or more new rows build up for one clause type, the prompt or model is updated and must pass the full golden dataset before release.<br>Dismissed flags need a reason and are logged for audit, but never teach PenSync to stop flagging a rule. The flag stays until the binder or the system actually changes. |
+
+**How the human's job shrinks (HITL% drops):** as accuracy improves on a clause type, more readings reach one-click approval instead of full review, and as coverholders fix their systems, fewer flags are raised. **What never shrinks:** the underwriter confirming new rules, and people acting on real discrepancies (`02-the-moat/data-flywheel.md`, deliberate caps).
+
+### Notifications
+
+Every notification says what happened, what it affects, what PenSync has already done, and what to do next.
+
+| Alert | Goes to | Example wording |
+|---|---|---|
+| Accuracy | PenSync on-call | "Accuracy below 90%: conditional limits (70%). Already done: new readings switched to full underwriter review; confirmed rules unaffected. Action: investigate and re-run the golden dataset." |
+| Hallucination | PenSync on-call | "Invented content detected (1.4%, alert above 1%). Already done: rolled back to last good version; affected readings blocked. Action: gold-set audit before re-release." |
+| Time to flag / connection | PenSync on-call | "No check for 4 hours: Coverholder ABC. Already done: results shown as 'Not checked: data out of date'. Action: restore the connection; contact ABC if their system is down." |
+| Reading time | PenSync on-call | "Slow reading: p95 over 30 minutes for an hour. Impact: underwriters waiting longer to confirm new rules; no checks affected. Action: check the AI provider's status and any new binder formats." |
+| Discrepancy flag | Coverholder or insurer team, by issue | "High priority: Coverholder ABC's system allows £7.5m per risk; Binder B123 (Schedule, section 4) allows £5m. Risk: risks above authority can be bound. Action: update the system limit, or ask the underwriter to agree an endorsement." |
 
 ## Red-Team Findings
 *What failure mode did your partner find that you missed?*
