@@ -16,7 +16,7 @@
 
 **Judge types**
 - **Rule:** a fixed check with a yes/no answer (was a flag raised, of the right type and severity?). Most PenSync outputs are structured fields (territory, limits, classes, dates), so most cases can be marked by rule judges, which are cheaper and more reliable than an LLM (AI) judge.
-- **LLM:** a second AI marks outputs that need judgement, such as whether PenSync noticed an ambiguity or whether a flag's explanation is clear and correct. Calibration: the LLM judge is checked against 20 outputs labelled by a DA underwriter; agreement must be 90% or above before it is trusted, and is rechecked periodically and whenever the judge's model changes. The judge runs on a different AI provider from PenSync's reading AI, so the two don't share the same blind spots.
+- **LLM:** a second AI marks outputs that need judgement, such as whether PenSync noticed an ambiguity or whether a flag's explanation is clear and correct. **Calibration:** the LLM judge is checked against 20 outputs labelled by a DA underwriter; agreement must be 90% or above before it is trusted, and is rechecked periodically and whenever the judge's model changes. The judge runs on a different AI provider from PenSync's reading AI, so the two don't share the same blind spots.
 
 **Confidence**
 - **Confident:** every rule involved has been confirmed by an underwriter, so the comparison is a fixed check, not a guess.
