@@ -63,10 +63,12 @@
 
 ## Adversarial rows
 
-Rows **10–13** (target: at least 3). Each is designed so that a careless check gives a wrong answer that looks right:
-- **Row 10, handling error:** the numbers look identical, but the units differ.
-- **Row 11, rule not enforced:** nothing can mismatch because the field doesn't exist, so a naive check would say "no discrepancy".
-- **Rows 12–13, wording misread:** an exclusion buried in the wording, and different class names for the same cover.
+| Row | Attack type | Why it matters |
+|---|---|---|
+| 10 | Handling error: same number, different units (system field in thousands, so £5,000,000 entered becomes £5bn) | The numbers look identical, so a careless check gives a false "all clear" while the coverholder can bind risks far above its authority |
+| 11 | Rule not enforced: the coverholder system has no territory field at all | Nothing can mismatch because the field doesn't exist, so a naive check says "no discrepancy" while risks outside the UK can be bound |
+| 12 | Wording misread: exclusion buried in the binder wording ("United Kingdom, excluding Northern Ireland") | Reading only "United Kingdom" gives a false match, and the coverholder can write Northern Ireland risks outside its authority |
+| 13 | Wording misread: different class names for the same cover ("Commercial Combined" vs "Commercial Property" + "Employers' Liability") | A literal check raises a false alarm on authorised business; too many false alarms lead analysts to ignore flags and miss real breaches |
 
 ## Coverage gaps identified by partner
 
