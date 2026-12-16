@@ -232,5 +232,13 @@ Every notification says what happened, what it affects, what PenSync has already
 | Reading time | PenSync on-call | "Slow reading: p95 over 30 minutes for an hour. Impact: underwriters waiting longer to confirm new rules; no checks affected. Action: check the AI provider's status and any new binder formats." |
 | Discrepancy flag | Coverholder or insurer team, by issue | "High priority: Coverholder ABC's system allows £7.5m per risk; Binder B123 (Schedule, section 4) allows £5m. Risk: risks above authority can be bound. Action: update the system limit, or ask the underwriter to agree an endorsement." |
 
-## Red-Team Findings
-*What failure mode did your partner find that you missed?*
+## Red-Team Findings (## Coverage gaps identified by partner)
+*What failure mode did your partner find that you missed?
+1. **Wrong binder version.** An endorsement is agreed between the underwriter and the coverholder but never sent to PenSync, so PenSync checks against the old binder and gives a confident false "all clear". Every control assumes PenSync holds the latest endorsement; nothing checks that it does.
+   **Fix:** reconcile PenSync's binder versions against the insurer's binder register, and show "last endorsement received: [date]" on every result.
+
+2. **Flags never properly closed.** A coverholder marks a flag "fixed", but nobody confirms the system actually changed. The contract measures time to flag, not time to fix.
+   **Fix:** a flag closes only when PenSync's next check passes. Add a "time to resolve" measure, with escalation for flags left open.
+
+3. **One-click approval becomes rubber-stamping.** As PenSync proves reliable, underwriters may approve readings without reading them. A person confirms each rule on paper, but not in practice, and the confirmation no longer carries weight in an audit.
+   **Fix:** track how often one-click approvals are later corrected and how long approvals take; spot-check a monthly sample of one-click approvals against the binder.
