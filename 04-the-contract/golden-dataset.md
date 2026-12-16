@@ -84,11 +84,46 @@ Every PenSync release must pass a test set of real binder scenarios, including d
 
 **Approach:** show uncertainty / tiered confidence / human-in-loop trigger
 
-**High confidence (>90%):**
-**Medium confidence (70-90%):**
-**Low confidence (<70%):**
+## Confidence UX Design
 
-**User control surface:**
+**Approach:** Tiered confidence on how PenSync reads the binder, with the binder clause and system setting shown as evidence on every result. Matches go through automatically with sources named; any discrepancy or uncertain reading triggers human review, routed to the coverholder or the insurer depending on the issue and ranked by risk.
+
+**Confident (>90%):** Match: marked "Reviewed, no discrepancies", with the sources named (binder clause or endorsement, coverholder system setting, binder version and date checked). No action needed.
+Discrepancy: shown as a clear flag with the binder clause and system setting side by side, its severity (high = system allows more than the binder; low = system allows less), and routed to the coverholder or insurer team.
+New rules read from the binder are offered for one-click approval by the underwriter, who can also edit or reject them.
+
+Why:
+
+Being confident doesn't mean no human. PenSync can be very sure there's a mismatch, and a person still acts on it. Confidence changes the tone, not the routing.
+Sources on every result are the receipts (the Air Canada lesson).
+One-click approval is how the human's job shrinks (the HITL slide), while the underwriter still confirms every rule.
+
+**Uncertain (50-90%):** Shown with an amber "Please confirm" label, not as a result. PenSync shows the binder wording it's unsure about, how it has read it, and why it's unsure (e.g. "this endorsement could replace the £5m limit or add a lower one"). Nothing is marked as reviewed, and no "all clear" is given, until the underwriter confirms or corrects the reading. Wording stays tentative ("PenSync has read this as…"), never stated as fact.
+
+Why:
+
+A different label and colour: the user can tell at a glance this isn't a confirmed result.
+"Why it's unsure": the slide calls these drivers. It's the same legibility point: show your working.
+No "all clear": the same principle as row 5. A partial check must never look like a clean one.
+Tentative wording: the Copilot anchor on the slide, a softer tone when unsure.
+
+**Not confident (<50%):** PenSync doesn't propose a rule. It shows the clause it couldn't read and what's missing (e.g. "page 4 unreadable" or "Endorsements 3 and 5 conflict on the limit") and sends it to the underwriter's queue to set the rule by hand. Every check that depends on that rule is shown as "Not checked" until a person sets it, so no "all clear" can be given.
+
+Why:
+
+No guess at all: below 50%, a proposed rule would be more likely wrong than right. A wrong rule could let a breach through, and that's the Air Canada risk.
+"What's missing": tells the underwriter exactly what to look at, so the manual job stays small.
+"Not checked": the rule from row 5 again. A gap is always shown as a gap.
+
+**User control surface:** 
+
+Every rule reading has correction buttons: "wrong value", "wrong clause", "missed endorsement", "wrong class mapping". Each correction is logged and added to the golden dataset as a new test case. Dismissing a discrepancy flag requires a reason ("not a breach", "already fixed", "binder being endorsed") and is logged for audit. Dismissals never teach PenSync to stop flagging that rule. Only the insurer can change the confidence threshold, and only to make it stricter.
+
+- Users see AI reasoning / drivers
+- Users correct & override outputs
+- Corrections feed back into the model / dataset
+- Users adjust the confidence threshold _(not yet)_
+
 
 ## Reliability Contract
 
