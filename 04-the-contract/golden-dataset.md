@@ -77,8 +77,9 @@ Rows **10–13** (target: at least 3). Each is designed so that a careless check
 3. One coverholder, several binders. A coverholder writing for two managing agents, with different territories. Does PenSync check each system setting against the right binder?
 
 ## Sales test
+**_To do: one sentence, "Here's how we test our AI."_**
+Every PenSync release must pass a test set of real binder scenarios, including deliberate traps like missed endorsements and unenforced rules, and when it isn't sure, it says so instead of giving a false all-clear.
 
-_To do: one sentence, "Here's how we test our AI."_
 ## Confidence UX Design
 
 **Approach:** show uncertainty / tiered confidence / human-in-loop trigger
