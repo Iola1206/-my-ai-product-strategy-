@@ -70,7 +70,11 @@ Rows **10–13** (target: at least 3). Each is designed so that a careless check
 
 ## Coverage gaps identified by partner
 
-_To do._
+1. System data missing or out of date. What if the connection to the coverholder's system fails, or the data is 3 weeks old? PenSync must not show "all clear" on data it couldn't read. No row tests this.
+
+2. Endorsements that conflict. Endorsement 3 lowers the limit, and Endorsement 5 reverses it. Does PenSync apply them in the right order? Row 6 only tests one endorsement.
+
+3. One coverholder, several binders. A coverholder writing for two managing agents, with different territories. Does PenSync check each system setting against the right binder?
 
 ## Sales test
 
