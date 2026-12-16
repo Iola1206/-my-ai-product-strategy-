@@ -22,6 +22,8 @@
 - **Confident:** every rule involved has been confirmed by an underwriter, so the comparison is a fixed check, not a guess.
 - **Not sure / incomplete:** a rule is unconfirmed or ambiguous. PenSync says what it could not check and never shows "all clear".
 
+**Who defines confidence:** PenSync does not decide what "confident" means. The insurer's underwriter / DA oversight team sets the conditions for each tier; PenSync applies them to each reading; and the golden dataset (labelled by underwriters) checks that it applied them correctly. A reading is **Confident** only if: its clause type has 90%+ accuracy against underwriter-labelled golden rows; its quoted wording and figures are found exactly in the binder or endorsement; it matches wording the underwriter has approved before; and no endorsement conflicts with it. **Uncertain** if the source is found but any other condition is not met. **Not confident** if the source cannot be found or read, or endorsements conflict. Calibration check: of readings marked Confident, at least 90% must be correct against underwriter labels, or the tier rules are reviewed.
+  
 **Where things go wrong between the binder and the coverholder's system (what the cases test)**
 1. **Handling errors:** binder terms re-keyed by hand into the coverholder's system incorrectly, including missed endorsements.
 2. **Rules not enforced:** the system doesn't stop or warn on business outside authority, because the rule was never set up or the system can't hold it.
