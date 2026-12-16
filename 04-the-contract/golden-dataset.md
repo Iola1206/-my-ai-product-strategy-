@@ -125,15 +125,6 @@ Every PenSync release must pass a test set of real binder scenarios, including d
 
 ## User control surface
 
-| Control | Decision | Design |
-|---|---|---|
-| Users adjust the confidence threshold? | **N (not yet)** | The threshold is not user-editable, because a change made in error would alter how every follow-on check reads the binder, letting uncertain readings through as confirmed rules without anyone noticing. Only the insurer can change it, and only to make it stricter. |
-| Users see AI reasoning? | **Y** | Every result shows the binder clause or endorsement, the coverholder system setting, the binder version and date checked, and why PenSync is unsure where it is. |
-| Users correct & override outputs? | **Y** | The underwriter can correct any rule reading using "wrong value", "wrong clause", "missed endorsement" or "wrong class mapping". Dismissing a discrepancy flag requires a reason ("not a breach", "already fixed", "binder being endorsed") and is logged for audit. |
-| Corrections feed back into the model / dataset? | **Y** | Each correction is logged and added to the golden dataset as a new test case, feeding the Correction loop. Dismissals never teach PenSync to stop flagging a rule; the flag stays until the binder or the system actually changes. |
-
-**User control surface:** 
-
 Every rule reading has correction buttons: "wrong value", "wrong clause", "missed endorsement", "wrong class mapping". Each correction is logged and added to the golden dataset as a new test case. Dismissing a discrepancy flag requires a reason ("not a breach", "already fixed", "binder being endorsed") and is logged for audit. Dismissals never teach PenSync to stop flagging that rule. Only the insurer can change the confidence threshold, and only to make it stricter.
 
 | Control | Decision | Design |
