@@ -129,6 +129,14 @@ Sources: [EIOPA on AI in insurance](https://www.eiopa.europa.eu/eiopa-publishes-
 
 **Limits on every part:** uses only approved systems, logs every access, and never sends binder data to an unapproved service.
 
+## Peer Challenge
+
+**Broken loop identified by partner:** Recursive Learning. The partner audit agreed with our own assessment: the other two loops depend on it. The fix plan in The Broken Loop section stands.
+
+**Gaps found and fixed:**
+- **Samsung risk (data leaving the company):** no rule covered the AI provider that reads binders. Fixed with a third-party control in the Governance Policy.
+- **Air Canada risk (a promise we can't keep):** no plan for when PenSync misses a breach. Fixed with the incident playbook below.
+
 ## Responsible AI Maturity
 
 **Scored on what exists today (prototype), not on what is designed.**
@@ -139,17 +147,67 @@ Sources: [EIOPA on AI in insurance](https://www.eiopa.europa.eu/eiopa-publishes-
 | Transparency | 2 | Clause shown beside each rule, confidence levels and reasons: designed, not live |
 | Fairness | 1 | No bias risks written down or tested |
 | Privacy | 2 | Consent and data separation designed. Retention period not yet set |
-| Accountability | 2 | Owners and escalation triggers named. No incident playbook |
+| Accountability | 2 | Owners and escalation triggers named. No incident playbook before this review |
 | **Total** | **9 / 25** | Developing |
 
 **Before the first pilot:**
-1. **Accountability:** write an incident playbook, covering what happens when PenSync misses a breach or blocks business by mistake, who is told and how quickly.
+1. **Accountability:** adopt the incident playbook below.
 2. **Compliance:** legal review of the risk tier and the pilot contract.
-3. **Privacy:** set a retention period in the pilot contract.
+3. **Privacy:** set a retention period in the pilot contract, e.g. data deleted within 30 days of the contract ending unless the law requires longer (period to be confirmed by legal).
 
 **Soon after:** add golden dataset cases with unusual coverholder wording formats, so smaller coverholders aren't flagged unfairly.
 
+### Incident Playbook: PenSync misses a breach
 
-**Total tools found:**
-**Tools after triage:**
-**Estimated hidden spend:**
+| When | What happens | Who |
+|---|---|---|
+| Same day | Tell the insurer, listing the risks and binder affected | PenSync PM: Iola |
+| Same day | Check other binders with the same wording or rule; mark those checks "under review" | PenSync PM: Iola |
+| Insurer's decision | What happens to the affected risks | Insurer's DA oversight manager |
+| Within 5 working days* | Find the root cause and fix it | PenSync PM: Iola |
+| Before the fix goes live | Add the case to the golden dataset; the fix must pass it | PenSync PM: Iola |
+| After | Tell the insurer and coverholder what changed | PenSync PM: Iola |
+
+PenSync's results always say what was checked, against which binder version and when, so a result is never a blanket "all clear".
+
+*\* Starting assumption, to be agreed with the pilot customer.*
+
+## Shadow AI Audit
+
+**Status:** Assumptions to test. PenSync has no live users yet, so frequency is a guess and spend is unknown.
+
+| # | Workaround | Signal | Frequency | Relevance to PenSync | Decision |
+|---|---|---|---|---|---|
+| 1 | Pasting a binder and its endorsements into ChatGPT to ask "what changed?" | Capability gap | High (guess) | High | **Build** |
+| 2 | Using Copilot in Excel to compare the coverholder's settings with the binder limits | Workflow gap | High (guess) | High | **Build** |
+| 3 | Using AI to clean up bordereaux columns | Workflow gap | High (guess) | Low | **Ignore + monitor** |
+| 4 | Using AI to draft emails chasing a coverholder | Workflow gap | High (guess) | Medium | **Build, small** |
+| 5 | Pasting a coverholder audit report into ChatGPT to find the main findings and any binder breaches | Workflow gap | Medium (guess) | Low | **Ignore + monitor** |
+
+**Total tools found:** 5 · **Tools after triage:** 3 build, 0 partner, 2 ignore · **Estimated hidden spend:** unknown, to measure in the pilot
+
+**Dominant signal:** workflow gap (4 of 5). Most of these show a missing step in how DA teams work, not something AI can't do.
+
+### Action Plan
+
+**Build**
+1. First: show what changed in the binder, and compare the coverholder's settings with it. Together these are PenSync's core job.
+2. Later: draft a chaser email from an open flag. PenSync drafts it and a person sends it.
+3. Later: an oversight dashboard of PenSync's own results, showing binders checked, discrepancies found, and blocks raised and resolved, per coverholder.
+
+**Partner**
+- None for now.
+
+**Ignore + monitor**
+- **Cleaning bordereaux:** bordereaux come after a risk is bound, and PenSync works before. Specialist tools already do this. PenSync should mean fewer authority errors in the bordereaux, but it won't fix data entry mistakes.
+- **Summarising audit reports:** audit findings cover breaches after risks are bound, so this is outside PenSync's scope.
+- **Linking bordereaux to claims systems:** outside PenSync's scope.
+- **Look again if:** customers who buy the back-book review add-on can't supply clean bordereaux. Partnering would then be the first option.
+
+**Scope in one line:** PenSync works before a risk is bound. Anything after, such as bordereaux, audits or claims, is out of scope.
+
+### Roadmap Brief
+
+The likely pattern is people using general AI tools to work out what a binder says and whether the coverholder's system matches it. That is the gap PenSync fills, with evidence and an audit trail a chatbot doesn't keep.
+
+**To test in the pilot:** ask five DA practitioners which of these they do today, how often, and with which tool.
