@@ -129,6 +129,26 @@ Sources: [EIOPA on AI in insurance](https://www.eiopa.europa.eu/eiopa-publishes-
 
 **Limits on every part:** uses only approved systems, logs every access, and never sends binder data to an unapproved service.
 
+## Responsible AI Maturity
+
+**Scored on what exists today (prototype), not on what is designed.**
+
+| Area | Score (1-5) | Evidence |
+|---|---|---|
+| Compliance | 2 | Rules and risk tier identified (own assessment). No legal review yet |
+| Transparency | 2 | Clause shown beside each rule, confidence levels and reasons: designed, not live |
+| Fairness | 1 | No bias risks written down or tested |
+| Privacy | 2 | Consent and data separation designed. Retention period not yet set |
+| Accountability | 2 | Owners and escalation triggers named. No incident playbook |
+| **Total** | **9 / 25** | Developing |
+
+**Before the first pilot:**
+1. **Accountability:** write an incident playbook, covering what happens when PenSync misses a breach or blocks business by mistake, who is told and how quickly.
+2. **Compliance:** legal review of the risk tier and the pilot contract.
+3. **Privacy:** set a retention period in the pilot contract.
+
+**Soon after:** add golden dataset cases with unusual coverholder wording formats, so smaller coverholders aren't flagged unfairly.
+
 
 **Total tools found:**
 **Tools after triage:**
