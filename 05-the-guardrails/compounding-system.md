@@ -38,42 +38,55 @@
 **Policy for:** PenSync v0.1 (prototype / first pilot)
 **Status:** Draft. Designed, not yet tested with live users.
 
-This policy works like a binder for the AI: what PenSync may do alone, what it must refer, and who checks it.
+This policy works like a binder for the AI: what PenSync may do alone, what it must refer, and who checks it. "DA" means delegated authority.
 
 ### 1. Scope
 
 **Covers:** AI features in PenSync that:
 - read binder wordings and endorsements into rules
 - compare confirmed rules with coverholder system settings
-- flag discrepancies
-- propose fixes
+- flag discrepancies and block risks outside the binder
+- draft fixes and chaser emails
 
 **Excludes:**
 - Underwriting, pricing and claims decisions
 - Interpreting cover for policyholders
-- Agreeing binder terms, which stays with the authorised underwriter
-- Staff use of other AI tools (covered by the shadow AI audit)
+- Agreeing binder terms, which stays with the insurer's authorised underwriter
+- Cleaning bordereaux
+- Staff use of other AI tools (covered by each firm's own IT security policy)
 
 ### 2. Autonomy Boundaries
 
 | Decision | Level | Why |
 |---|---|---|
 | Flag a discrepancy | 🟢 Auto | Flagging is always on |
-| Report "no discrepancies" when every rule is confirmed | 🟢 Auto | A fixed check against confirmed rules, not a guess |
-| Put a new binder rule into use | 🟡 Human approval | The underwriter confirms every rule, even when AI confidence is above 90% |
-| Send a fix to a coverholder's system | 🟡 Human approval | The coverholder must approve changes to its own system |
-| Change a binder term | 🔴 Never auto | Needs an endorsement agreed by the authorised underwriter |
+| Report "no discrepancies" when every rule is confirmed | 🟢 Auto | A fixed check, not a guess |
+| Block a risk that is outside the binder or can't be checked | 🟢 Auto | Stops business being written outside authority |
+| Release a block | 🟡 Human approval | Insurer's DA oversight manager, with a logged reason |
+| Put a new binder rule into use | 🟡 Human approval | The insurer's authorised underwriter confirms, even when AI confidence is above 90% |
+| Apply a fix to a coverholder's system | 🟡 Human approval | The coverholder approves changes to its own system |
+| Send a chaser email | 🟡 Human approval | Sent by whichever party it is written for |
+| Share facts about a coverholder's system with another insurer | 🟡 Human approval | Only with the coverholder's consent, and where contracts allow it |
+| Share one insurer's binder terms with another | 🔴 Never | Confidential |
+| Change a binder term | 🔴 Never auto | Needs an agreed endorsement |
 | Stop flagging a rule because users dismiss it | 🔴 Never auto | PenSync must not learn to tolerate breaches |
+| Price or assess individual people | 🔴 Never | Outside scope. Needs legal advice before any change |
+
+### Blocking Rule
+
+While a high-priority flag is open, PenSync blocks any risk outside the confirmed binder terms. If it can't tell whether a risk is inside or outside, it blocks that risk and refers it to the insurer. Risks clearly within the binder can still be bound.
+
+**Depends on:** PenSync seeing each risk's details, such as the sum insured, before it is bound. Where it can only see system settings, all new business under that binder is blocked until the flag is resolved.
 
 ### 3. Escalation Triggers
 
 | # | Trigger | Goes to |
 |---|---|---|
-| 1 | Confidence of 50-90% on a rule reading | Underwriter, to confirm or correct |
-| 2 | Confidence below 50%, or an unreadable page | Underwriter, to set the rule by hand |
-| 3 | Two endorsements conflict on the same term | Underwriter |
+| 1 | Confidence of 50-90% on a rule reading | Authorised underwriter, to confirm or correct |
+| 2 | Confidence below 50%, or an unreadable page | Authorised underwriter, to set the rule by hand |
+| 3 | Two endorsements conflict on the same term | Authorised underwriter |
 | 4 | Coverholder system allows more than the binder | Coverholder and insurer's DA team, high priority |
-| 5 | High-priority flag not picked up within 1 working day* | DA oversight manager |
+| 5 | High-priority flag not picked up within 1 working day* | Insurer's DA oversight manager |
 
 Until a rule is confirmed, checks that depend on it show as "Not checked" and no "all clear" is given.
 
@@ -81,17 +94,41 @@ Until a rule is confirmed, checks that depend on it show as "Not checked" and no
 
 | Cadence* | What we review | Owner |
 |---|---|---|
-| Continuous | Golden dataset tests on every model or prompt change | PM: Iola |
-| Weekly | Corrections and dismissed flags, looking for patterns | DA oversight manager (to be named at pilot) |
-| Quarterly | Sample of "no discrepancies" results re-checked by hand | Authorised underwriter (to be named at pilot) |
-
-The quarterly check matters most, because a missed breach raises no flag.
+| Every change | Golden dataset tests on every model or prompt change | PM: Iola |
+| Weekly | Correction notes, dismissed flags, and a sample of very fast approvals | Insurer's DA oversight manager (to be named at pilot) |
+| Quarterly | Sample of "no discrepancies" results re-checked by hand | Insurer's authorised underwriter (to be named at pilot) |
 
 *\* Starting assumptions, to be tested with the first pilot customer.*
 
-### Open Decision
+### 5. Regulatory Exposure
 
-**While a high-priority flag is open, should PenSync block new business or only warn?** Blocking prevents business being written outside authority, but a false alarm could stop a coverholder trading. To be agreed before the first pilot.
+**REGIME THAT APPLY: (EU AI Act)
+
+**Risk tier :** Minimal. This is our own assessment, to be confirmed by legal. PenSync checks binder terms against systems. It does not price or assess people, or deal directly with policyholders.
+
+| Rules | How they apply |
+|---|---|
+| EU AI Act | In insurance, the high-risk category covers risk assessment and pricing for life and health cover, which PenSync does not do. Relevant if PenSync has EU customers or use |
+| FCA | No separate AI rules are planned, so existing ones apply. The insurer stays accountable, and PenSync supplies evidence |
+| UK GDPR | Applies where binders or risk records contain personal data |
+
+**Would change the tier:** using PenSync to price or assess individuals for life or health cover.
+
+**Open item:** how long PenSync keeps binder terms after an insurer leaves. To be set by contract and legal advice on retention
+
+Sources: [EIOPA on AI in insurance](https://www.eiopa.europa.eu/eiopa-publishes-opinion-ai-governance-and-risk-management-2025-08-06_en) · [FCA approach to AI](https://www.fca.org.uk/firms/innovation/ai-approach)
+
+## Agent Topology
+
+| Part | Can | Can't | Who approves |
+|---|---|---|---|
+| **Reader** (AI) | Read binder wording and suggest rules | Put a rule into use | Insurer's authorised underwriter |
+| **Checker** (script) | Compare confirmed rules with the system, raise flags, block risks | Change a rule or release its own block | Insurer's DA oversight manager releases blocks |
+| **Drafter** (AI): system fixes | Draft a fix | Apply it | Coverholder |
+| **Drafter** (AI): chaser emails | Draft an email | Send it | Whichever party the email is from |
+
+**Limits on every part:** uses only approved systems, logs every access, and never sends binder data to an unapproved service.
+
 
 **Total tools found:**
 **Tools after triage:**
