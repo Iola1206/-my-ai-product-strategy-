@@ -1,18 +1,12 @@
 # Compounding System Design
 
-## Feedback Loops
+| Loop | Input | Output | Compounds? | Status today | Plan |
+|---|---|---|---|---|---|
+| Recursive Learning | Insurer's authorised underwriter corrects a binder rule and gives the reason | New golden dataset test, which PenSync must pass in CI before each production release | Y (by design) | Missing: designed, not yet live | **Starts with the first pilot.** Drop-down reason and required note on every correction |
+| Cross-Domain Transfer | Confirmed lessons on how to read binder wording from one class of business, never the limits or values themselves | The first binder in a new class doesn't start from scratch, so the underwriter makes fewer corrections | Y (by design) | Missing: designed, not yet live | **Starts when a pilot customer adds a second class,** e.g. property, then marine |
+| Network Intelligence | Anonymised binder wording patterns, plus facts about a coverholder's system setup where that coverholder has agreed. Never binder terms | Each new insurer starts with proven wording patterns and, for shared coverholders that agree, a known system setup | Y (by design) | Missing: designed, not yet live | **Starts when a second insurer joins.** Needs coverholder consent and contract terms in place first |
 
-| Loop | Input | Output | Compounds? | Status |
-|---|---|---|---|---|
-| Recursive Learning | Insurer's authorised underwriter corrects a binder rule and gives the reason | New golden dataset test, which PenSync must pass in CI before each production release | Y (by design) | Missing |
-| Cross-Domain Transfer | Confirmed lessons on how to read binder wording from one class of business, never the limits or values themselves | The first binder in a new class doesn't start from scratch, so the underwriter makes fewer corrections | Y (by design) | Missing |
-| Network Intelligence | Anonymised binder wording patterns, plus facts about a coverholder's system setup where that coverholder has agreed. Never binder terms | Each new insurer starts with proven wording patterns and, for shared coverholders that agree, a known system setup | Y (by design) | Missing |
-
-**System health: Designed to compound, not yet active.** All three loops are designed but none is live; they start with the first pilot.
-
-Today, PenSync wins because it checks that a coverholder's system matches the binder before business is bound. Once real underwriters start correcting it, it will also win because each check builds on the last: it learns from corrections, carries that learning across classes, and shares patterns between insurers.
-
-### Freeze Test
+**System health: Designed to compound, not yet active.** The loops go live in order: Recursive Learning with the first pilot, Cross-Domain Transfer with a second class of business, and Network Intelligence with a second insurer.
 
 | When | Does a 3-month freeze hurt? | Why |
 |---|---|---|
@@ -33,7 +27,7 @@ Today, PenSync wins because it checks that a coverholder's system matches the bi
 
 **How knowledge flows today:** the underwriter agrees a change, their manager approves it, it is written up as an endorsement and emailed to the coverholder, and the coverholder updates its own system by hand.
 
-**Where it silos:** in email. The insurer relies on the coverholder replying to say the change was made and can't see the system itself. If the email is missed, the coverholder keeps writing at the old limit, and the insurer may not find out until a bordereaux check, an audit, renewal or a claim.
+**Where it silos:** in email. The insurer relies on the coverholder replying to say the change was made, and on someone remembering to chase if there is no reply. Even a "done" isn't proof, because the insurer can't see the system itself. If the change is missed or entered wrongly, an existing coverholder keeps writing at the wrong limit, and the insurer may not find out until a bordereaux check, an audit, renewal or a claim.
 
 **With PenSync:** the approved endorsement becomes a confirmed rule, and PenSync checks that the coverholder's system matches it.
 
