@@ -3,16 +3,41 @@
 ## Feedback Loops
 
 | Loop | Input | Output | Compounds? | Status |
-|------|-------|--------|-----------|--------|
-| | | | Y/N | active / broken / missing |
-| | | | Y/N | active / broken / missing |
-| | | | Y/N | active / broken / missing |
+|---|---|---|---|---|
+| Recursive Learning | Insurer's authorised underwriter corrects a binder rule and gives the reason | New golden dataset test, which PenSync must pass in CI before each production release | Y (by design) | Missing |
+| Cross-Domain Transfer | Confirmed lessons on how to read binder wording from one class of business, never the limits or values themselves | The first binder in a new class doesn't start from scratch, so the underwriter makes fewer corrections | Y (by design) | Missing |
+| Network Intelligence | Anonymised binder wording patterns, plus facts about a coverholder's system setup where that coverholder has agreed. Never binder terms | Each new insurer starts with proven wording patterns and, for shared coverholders that agree, a known system setup | Y (by design) | Missing |
 
-**Broken loop identified by partner:**
-**Fix plan:**
+**System health: Designed to compound, not yet active.** All three loops are designed but none is live; they start with the first pilot.
+
+Today, PenSync wins because it checks that a coverholder's system matches the binder before business is bound. Once real underwriters start correcting it, it will also win because each check builds on the last: it learns from corrections, carries that learning across classes, and shares patterns between insurers.
+
+### Freeze Test
+
+| When | Does a 3-month freeze hurt? | Why |
+|---|---|---|
+| Today | No | Nothing is being learned yet. The advantage is workflow |
+| After a year of real use | Yes, if the loops work as designed | Competitors get better AI models while PenSync's lessons stand still |
+
+### The Broken Loop
+
+**Recursive Learning.** Busy underwriters may fix a rule without giving a reason, so nothing is captured or reused. PenSync repeats the same mistakes, there's no cost saving, and the other two loops have nothing to work with.
+
+**Fix plan**
+- When an underwriter corrects a rule, they choose a reason from a drop-down (wrong value, wrong clause, missed endorsement, wrong class mapping) and add a one-sentence note before saving. Approvals stay one click.
+- Managers explain why this matters at onboarding, and PenSync shows underwriters where their corrections prevented repeat mistakes.
+- Each correction becomes a golden dataset test.
+- **Owner:** the insurer's DA oversight manager, who reviews the notes weekly and follows up on any too vague to learn from.
 
 ## Context Connectivity
-<!-- How does knowledge flow across teams and domains? Where does it silo? -->
+
+**How knowledge flows today:** the underwriter agrees a change, their manager approves it, it is written up as an endorsement and emailed to the coverholder, and the coverholder updates its own system by hand.
+
+**Where it silos:** in email. The insurer relies on the coverholder replying to say the change was made and can't see the system itself. If the email is missed, the coverholder keeps writing at the old limit, and the insurer may not find out until a bordereaux check, an audit, renewal or a claim.
+
+**With PenSync:** the approved endorsement becomes a confirmed rule, and PenSync checks that the coverholder's system matches it.
+
+*The "today" flow is based on practitioner experience and will be validated with the first pilot customer.*
 
 ## Governance Policy
 
