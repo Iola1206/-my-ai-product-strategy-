@@ -1,6 +1,5 @@
 # My AI Product Strategy - PenSync - Authority alignment for delegated authority
 
-
 # PenSync, authority alignment for delegated authority. AI reads binder wordings and endorsements into versioned authority rules that a person confirms, checks that each coverholder's own system still enforces them, and helps fix whichever side is wrong (sync the coverholder's system, or route a binder change to the authorised underwriter) before policies are bound outside authority.
 
 > We bet that coverholders' systems fall out of line with the binder often enough to cause costly breaches, and that delegated authority teams will use a carrier-owned source of truth that checks every coverholder system against the current binder, and helps fix whichever side is w…
