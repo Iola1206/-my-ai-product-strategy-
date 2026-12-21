@@ -97,6 +97,7 @@ Until a rule is confirmed, checks that depend on it show as "Not checked" and no
 | Every change | Golden dataset tests on every model or prompt change | PM: Iola |
 | Weekly | Correction notes, dismissed flags, and a sample of very fast approvals | Insurer's DA oversight manager (to be named at pilot) |
 | Quarterly | Sample of "no discrepancies" results re-checked by hand | Insurer's authorised underwriter (to be named at pilot) |
+| Annually | Full review of this policy with legal and security | PM: Iola |
 
 *\* Starting assumptions, to be tested with the first pilot customer.*
 
@@ -125,7 +126,12 @@ Sources: [EIOPA on AI in insurance](https://www.eiopa.europa.eu/eiopa-publishes-
 | **Reader** (AI) | Read binder wording and suggest rules | Put a rule into use | Insurer's authorised underwriter |
 | **Checker** (script) | Compare confirmed rules with the system, raise flags, block risks | Change a rule or release its own block | Insurer's DA oversight manager releases blocks |
 | **Drafter** (AI): system fixes | Draft a fix | Apply it | Coverholder |
-| **Drafter** (AI): chaser emails | Draft an email | Send it | Whichever party the email is from |
+| **Email link** (partner tool) | Pass flag details to the user's email tool to draft a chaser | Send anything | Whichever party the email is from |
+**Memory:** short-term memory lasts for one binder check only. Long-term memory holds each insurer's confirmed rules, kept separate per insurer. Shared memory across insurers holds anonymised wording patterns only, plus coverholder system facts with consent. It never holds binder terms.
+
+**Chain:** if the Reader fails its golden dataset tests, its new rules are not used, and checks that depend on them show "Not checked".
+
+**Rate limits:** each part has a cap on how often it can call another system, to limit damage if something goes wrong.
 
 **Limits on every part:** uses only approved systems, logs every access, and never sends binder data to an unapproved service.
 
@@ -181,10 +187,10 @@ PenSync's results always say what was checked, against which binder version and 
 | 1 | Pasting a binder and its endorsements into ChatGPT to ask "what changed?" | Capability gap | High (guess) | High | **Build** |
 | 2 | Using Copilot in Excel to compare the coverholder's settings with the binder limits | Workflow gap | High (guess) | High | **Build** |
 | 3 | Using AI to clean up bordereaux columns | Workflow gap | High (guess) | Low | **Ignore + monitor** |
-| 4 | Using AI to draft emails chasing a coverholder | Workflow gap | High (guess) | Medium | **Build, small** |
+| 4 | Using AI to draft emails chasing a coverholder | Workflow gap | High (guess) | Medium | **Partner** |
 | 5 | Pasting a coverholder audit report into ChatGPT to find the main findings and any binder breaches | Workflow gap | Medium (guess) | Low | **Ignore + monitor** |
 
-**Total tools found:** 5 · **Tools after triage:** 3 build, 0 partner, 2 ignore · **Estimated hidden spend:** unknown, to measure in the pilot
+**Total tools found:** 5 · **Tools after triage:** 2 build, 1 partner, 2 ignore · **Estimated hidden spend:** unknown, to measure in the pilot
 
 **Dominant signal:** workflow gap (4 of 5). Most of these show a missing step in how DA teams work, not something AI can't do.
 
@@ -192,11 +198,10 @@ PenSync's results always say what was checked, against which binder version and 
 
 **Build**
 1. First: show what changed in the binder, and compare the coverholder's settings with it. Together these are PenSync's core job.
-2. Later: draft a chaser email from an open flag. PenSync drafts it and a person sends it.
-3. Later: an oversight dashboard of PenSync's own results, showing binders checked, discrepancies found, and blocks raised and resolved, per coverholder.
+2. Later: an oversight dashboard of PenSync's own results, showing binders checked, discrepancies found, and blocks raised and resolved, per coverholder. Anything after a risk is bound stays out of scope.
 
 **Partner**
-- None for now.
+- **Chaser emails:** connect to the email tool the insurer or coverholder already uses, such as Outlook. PenSync passes the flag details (binder clause, system setting, severity) so the email can be drafted there. A person always sends it. Building our own email drafter isn't core to PenSync.
 
 **Ignore + monitor**
 - **Cleaning bordereaux:** bordereaux come after a risk is bound, and PenSync works before. Specialist tools already do this. PenSync should mean fewer authority errors in the bordereaux, but it won't fix data entry mistakes.
