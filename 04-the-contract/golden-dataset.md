@@ -221,6 +221,21 @@ How fast quality slides over time. The Accuracy alarm catches a big drop; drift 
 
 **Principle:** a static golden dataset goes stale. Drift shows when the world has moved on, and underwriter corrections show where (`02-the-moat/data-flywheel.md`, Correction loop).
 
+### False blocks and availability
+
+**False block rate:** how often PenSync blocks a risk that was actually within the binder.
+
+| Field | Value |
+|---|---|
+| **Target** | Below 2% of blocked risks turn out to be within authority |
+| **Alert threshold** | Above 5% in any week, or any coverholder with three false blocks in a day |
+| **Measurement** | Every block released by the DA oversight manager records whether it was a real breach or a false block |
+| **Consequence** | Review the rule behind the false blocks; until it's fixed, that rule warns instead of blocking |
+
+**If PenSync is unavailable:** binding is not stopped. The coverholder's own system keeps its normal limits, affected checks show "Not checked", and the insurer is told. Blocking only applies while PenSync is running and can see the risk. Availability target: 99.5% in business hours (to agree with the pilot customer).
+
+*Targets are starting assumptions, to test in the pilot.*
+
 ## HITL Architecture
 
 | Field | Design |
