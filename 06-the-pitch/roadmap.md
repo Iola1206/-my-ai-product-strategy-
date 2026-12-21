@@ -1,6 +1,7 @@
 # Three-Horizon Roadmap & Board Pitch
 
 ## Roadmap
+![PenSync three-horizon roadmap: every initiative linked to a strategy component](pensync-roadmap.png)
 
 PenSync is managed as a sequence of **evidence gates**, not a feature roadmap: each horizon has to prove something before the next is funded. Horizons are stretched from the course defaults because insurers buy slowly; the roadmap is still reviewed monthly.
 
