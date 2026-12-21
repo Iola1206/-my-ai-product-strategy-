@@ -3,12 +3,12 @@
 ## Roadmap
 ![PenSync three-horizon roadmap: every initiative linked to a strategy component](pensync-roadmap.png)
 
-PenSync is managed as a sequence of **evidence gates**, not a feature roadmap: each horizon has to prove something before the next is funded. PenSync must not become technically mature before it has proved the problem is commercially meaningful. Horizons are stretched from the course defaults because insurers buy slowly; the roadmap is still reviewed monthly.
+PenSync is managed as a sequence of **evidence gates**, not a feature roadmap: each horizon has to prove something before the next is funded. Horizons are stretched from the course defaults because insurers buy slowly; the roadmap is still reviewed monthly.
 
 **Critical evidence chain:** PEN-1 prove the problem → PEN-9 prove the connection → PEN-10 prove the value in a live pilot → PEN-11 prove willingness to pay.
 
 ### Horizon 1 — Ship (0–4 weeks)
-*High confidence. Uses what exists today. Earns the right to fund H2. "Ship" means the work can start now, not that its hypothesis is already proven.*
+*High confidence. Uses what exists today. Earns the right to fund H2.*
 
 | Initiative | Strategy Component | Why it ships now | Confidence |
 |---|---|---|---|
@@ -20,12 +20,8 @@ PenSync is managed as a sequence of **evidence gates**, not a feature roadmap: e
 | PEN-5 Adopt the incident playbook | Guardrails | Already written; adopting it is a decision, not a build | H |
 | PEN-13 Structured reason codes for underwriter corrections | Guardrails | Small design change; needed from day one of the pilot so the learning loop works | H |
 | PEN-6 Provider switch layer; two AI providers pass the golden dataset | Moat | Uses the existing golden dataset; kill switch "Ready" before the pilot | M |
-| PEN-19 Run the 20-case golden dataset on the prototype and share the results as a one-page "how we test our AI" sheet for the interviews | Contract | Uses what exists today; turns the sales test into something to show buyers in PEN-1 | H |
 
-**H1 kill criteria:**
-- **PEN-1:** fewer than 3 of 10 DA teams can show a breach or near miss caused by wrong coverholder rules in the last two years → stop and reassess the bet
-- **PEN-2:** fewer than 3 of 10 managing agents show credible willingness to pay around $400 per coverholder → revisit the pricing model
-- **PEN-3:** the prototype can't reliably find the planted mismatch and show the source clause and system setting → redesign the workflow
+**H1 kill criteria:** fewer than 3 of 10 DA teams have seen a breach or near miss caused by wrong coverholder rules (PEN-1); fewer than 3 of 10 managing agents show credible willingness to pay around $400 (PEN-2); the prototype can't reliably find the planted mismatch and show the source clause and system setting (PEN-3).
 
 ### Horizon 2 — Validate (3–6 months)
 *Medium confidence. Each bet has a named hypothesis and a kill criterion. Starts only if H1 passes. Run PEN-9 and PEN-7 first; start the pilot only when both pass.*
@@ -39,25 +35,19 @@ PenSync is managed as a sequence of **evidence gates**, not a feature roadmap: e
 | PEN-11 Two paid pilot commitments | Margin | Managing agents will pay about $400 per coverholder | If we don't have one paid commitment by week 12, we re-price or stop | L |
 | PEN-12 False-block and availability monitoring (below 2% false blocks, 99.5% availability) | Contract | Blocking helps more than it disrupts | If false blocks stay above 5% for 4 weeks, blocking becomes warn-only | M |
 
-**Note:** growing the golden dataset to 150 cases (PEN-8) does not replace checking accuracy against real, expert-labelled binders (PEN-7). Both are needed.
-
 ### Horizon 3 — Explore (6–12 months)
 *Low confidence. Small experiments. Each needs something to be true first.*
-
-**Vision:** PenSync becomes the authority-alignment layer for delegated authority: across classes of business, insurers and markets, every coverholder's system provably matches its binder before a risk is bound.
 
 | Initiative | Strategy Component | What must be true first | Confidence |
 |---|---|---|---|
 | PEN-14 Second class of business (e.g. marine cargo): Cross-Domain Transfer loop | Guardrails | The property pilot works, accuracy holds at 93%, and the new class's wording is in the golden dataset | M |
-| PEN-15 Second insurer joins: Network Intelligence loop | Moat | Pilot results to show, coverholder consent to share system facts, contracts in place, and no confidential insurer information exposed | L |
+| PEN-15 Second insurer joins: Network Intelligence loop | Moat | Pilot results to show, coverholder consent to share system facts, contracts in place | L |
 | PEN-17 Beyond Lloyd's: UK MGAs and the US MGA market | Margin | Lloyd's unit economics proven; demand and integration costs confirmed in the new markets | L |
 | PEN-16 Read binder terms from CBAA data (parked as a watch item) | Moat | The market actually uses CBAA data, and it improves reliability or cost over reading PDFs | L |
 
-**Conditional links:** PEN-16 only strengthens the moat if CBAA data makes cross-system checking more reliable or cheaper; supporting another document format is not a moat. PEN-17 only strengthens the margin if the new markets have proven demand and affordable integration; market size alone is not evidence.
-
 **Unmapped:** none. Every initiative supports a strategy component.
 
-**If budget is cut:** protect PEN-15 (second insurer), because the network loop is the moat. Park PEN-16 until the market adopts CBAA, and don't spend on it before the connector test (PEN-9).
+**If budget is cut:** protect PEN-15 (second insurer), because the network loop is the moat. Park PEN-16 until the market adopts CBAA.
 
 ---
 
@@ -108,4 +98,4 @@ The strategy was evaluated with the course AI Bet Evaluator in Claude and ChatGP
 
 **M1 baseline:** We bet that coverholders' systems fall out of line with the binder often enough to cause costly breaches, and that delegated authority teams will use a carrier-owned source of truth that checks every coverholder system against the current binder. AI was the overall checker, and the moat was the resolution history. V7 Labs and the platforms were seen as the main threat.
 
-**Now:** The bet is the same, but sharper: prevention before binding, where insurer and coverholder use different systems. AI only reads the binder, confirmed by an underwriter; fixed rules do the checking and flagging, and the moat is connections into both systems plus underwriter corrections. Microsoft Copilot is the biggest threat, and the plan is managed as evidence gates: prove the problem, the connection, the value and the price before expanding.
+**Now:** The bet is the same, but sharper: prevention before binding, where insurer and coverholder use different systems. PenSync's AI only reads the binder, and an underwriter confirms each rule; PenSync's checker, which is ordinary code rather than AI, then compares the coverholder's system with those rules and flags any mismatch, and the moat is connections into both systems plus underwriter corrections. Microsoft Copilot is the biggest threat, and the plan is managed as evidence gates: prove the problem, the connection, the value and the price before expanding.
