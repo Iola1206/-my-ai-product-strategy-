@@ -112,7 +112,7 @@
 
 ## The Pitch (M6)
 
-https://htmlpreview.github.io/?https://github.com/Iola1206/-my-ai-product-strategy-/blob/main/06-the-pitch/pensync-board-pitch.html
+View PenSync Pitch slides
 
 **How you get this funded, shipped, and adopted.**
 
