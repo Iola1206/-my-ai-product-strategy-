@@ -143,3 +143,13 @@ PenSync is a new product, so "before" is the default we rejected: PenSync priced
 **Gross $ / NRR wins:** revenue grows automatically as managing agents connect more coverholders and binders. If our example managing agent adds 5 coverholders and 3 extra binders next year, revenue rises from $13,500 to $15,800 a month: NRR (net revenue retention, what existing customers pay now compared with a year ago) of 117%. Under seat pricing it would stay at $600 (NRR 100%), because delegated authority teams rarely add users even when they oversee more coverholders. Note: the network discount lowers the price for coverholders already connected through other managing agents, but PenSync's cost falls too, so margin rises.
 
 **Hedge:** our biggest cost risk is integration, not AI: keeping coverholders' systems connected is over 80% of our cost. If integration upkeep doubled, margin would fall from 83% to 69%, still healthy. We protect against it with a separate setup fee priced by system complexity, standard connectors for the most common coverholder systems, and starting with coverholders already connected for another managing agent. AI price rises barely matter (a 50% rise moves margin from 83% to 82%), because inference (what we pay the AI provider each time the model runs) is only about 7% of cost. We route work to the small model first and, being provider-agnostic, can switch provider within 48 hours (the Module 2 kill switch).
+
+### Break-even
+
+**Break-even at:** about 119 connected coverholders, roughly 4 managing agents / insurers the size of our example (30 coverholders each).
+
+**In market terms:** Lloyd's had 3,015 approved coverholders and 57 managing agents at 31 December 2025 ([Lloyd's](https://www.lloyds.com/about-lloyds/what-is-lloyds/lloyds-market)). 119 coverholders is about 4% of Lloyd's coverholders, or 2–3 managing agents of average size (about 53 coverholders each). Lloyd's coverholders are worldwide, so the UK share is smaller.
+
+**How:** fixed costs of about $38,500 a month (product lead $11,000, engineer $12,000, half-time customer support $3,000, sales and account management $10,000, security and compliance about $1,000, insurance, legal and tools about $1,500), divided by $325 profit per coverholder a month ($400 − $75). Connection support for each coverholder is already in the $75.
+
+**All fixed costs are assumptions** to check before a real funding decision.
