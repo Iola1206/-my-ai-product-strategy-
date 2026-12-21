@@ -9,6 +9,10 @@
 
 **Scoring basis:** scored as PenSync would stand at launch (first pilot), using the December 2026 market baseline research. Scale: 1 = pain, 5 = strong (partners attack next).
 
+- **Why Now:** Lloyd's sunset Blueprint Two (March 2026), so no central fix is coming; the FCA is reviewing MGA governance; CBAA is making binder terms machine-readable. Delegated authority is about 45% of Lloyd's premium.
+  
+- **Cost of the Problem:** an MGA bound Lloyd's underwriters on the wrong basis of cover: over $8m in damages plus about $2m legal costs (Lockton, 2026); a $572,773 judgment against an agency (*Star v. A.M. Skier*, 2009). Neither source names the cause.
+
 ---
 
 ## Scores
