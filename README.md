@@ -13,7 +13,7 @@
 | **The Margin** | M3 | [x] | `03-the-margin/` |
 | **The Contract** | M4 | [x] | `04-the-contract/` |
 | **The Guardrails** | M5 | [x] | `05-the-guardrails/` |
-| **The Pitch** | M6 | [ ] | `06-the-pitch/` |
+| **The Pitch** | M6 | [x] | `06-the-pitch/` |
 
 ---
 
@@ -114,6 +114,12 @@
 
 **How you get this funded, shipped, and adopted.**
 
-_To be completed in Module 6._
+- **Thesis:** "Today, the insurer gets an email saying it's done. With PenSync, it can see that it's done." PenSync catches mismatches between the binder and the coverholder's system before a risk is bound.
+- **Horizon 1 (Now, 0–4 weeks):** practitioner interviews (10 managing agents, 10 coverholders, 5 DA technology specialists) with pricing questions; Excel prototype step; a "how we test our AI" sheet; go-to-market outreach; legal review, incident playbook, correction reason codes; provider switch layer.
+- **Horizon 2 (Next, 3–6 months):** connector test on two coverholder systems; 20-binder accuracy test; golden dataset to 150; pilot with one managing agent on property; two paid pilots; false-block monitoring. Each with a kill criterion.
+- **Horizon 3 (Bet, 6–12 months):** second class of business; second insurer (network loop); beyond Lloyd's; CBAA data as a watch item. Vision: every coverholder's system provably matches its binder before a risk is bound.
+- **Board Narrative:** **The case:** delegated authority is about 45% of Lloyd's premium, no central platform will close the binder-to-system gap, and one breach can cost millions. **What's defensible:** connections into both systems and underwriter corrections, not the AI model. **The economics:** 81% gross margin per coverholder, break-even at about 119 coverholders (about 4% of Lloyd's). **The risks:** the problem is not yet proven with customers, and coverholders may not connect; both are tested first, with kill criteria.
+- **Ask:** approve H1 today (about $11k); release H2 (about $141k over 6 months in total, our estimate) only if the interviews prove the problem. Managed as evidence gates: prove the problem, the connection, the value and the price before expanding.
+- **Key Strategic Change:** same bet since M1, but sharper: prevention before binding across different systems; PenSync's AI only reads the binder, and its checker (ordinary code, not AI) does the comparing and flagging; the moat moved from reading binders to connections and corrections; Microsoft Copilot is now the biggest threat.
 
 → Details: [`06-the-pitch/`](06-the-pitch/)
