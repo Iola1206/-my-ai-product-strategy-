@@ -69,9 +69,12 @@ ChatGPT and Copilot aren't on the grid: they read binders but don't check system
 ## Encroachment Threat Assessment
 
 ### 1. Platform Encroachment
-**Attacker:** OpenAI (ChatGPT Enterprise), with Microsoft Copilot close behind because many coverholders rate in Excel.
+**Attacker:** Microsoft Copilot (Microsoft 365), with OpenAI (ChatGPT Enterprise) close behind. Many coverholders rate in Excel and many insurers already use Microsoft 365, so Copilot is already on their desks (see the 90-Day Encroachment Plan below).
+
 **Vector:** reading the binder becomes free. An underwriter or DA analyst uploads the binder and endorsements and gets the authority rules as a checklist, with no new supplier. CBAA's machine-readable wordings make this easier still.
+
 **Time-to-threat:** now. It already works well enough for one-off use.
+
 **% of value at risk (estimate):** 15-20%. *Judgement, not sourced.* Reasoning: reading binders is one of five or so jobs PenSync does (read, confirm, connect to coverholder systems, check continuously, resolve and record), and the easiest to copy. A free assistant takes that one step, not the rest.
 
 ### 2. Vertical Competitor
