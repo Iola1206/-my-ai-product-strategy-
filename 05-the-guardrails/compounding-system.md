@@ -1,5 +1,6 @@
 # Compounding System Design
 
+## Feedback Loops
 | Loop | Input | Output | Compounds? | Status today | Plan |
 |---|---|---|---|---|---|
 | Recursive Learning | Insurer's authorised underwriter corrects a binder rule and gives the reason | New golden dataset test, which PenSync must pass in CI before each production release | Y (by design) | Missing: designed, not yet live | **Starts with the first pilot.** Drop-down reason and required note on every correction |
@@ -9,6 +10,7 @@
 **System health: Designed to compound, not yet active.** The loops go live in order: Recursive Learning with the first pilot, Cross-Domain Transfer with a second class of business, and Network Intelligence with a second insurer.
 Today, PenSync wins because it checks that a coverholder's system matches the binder before business is bound. Once real underwriters start correcting it, it will also win because each check builds on the last: it learns from corrections, carries that learning across classes of business, and shares patterns between insurers.
 
+### Freeze Test
 | When | Does a 3-month freeze hurt? | Why |
 |---|---|---|
 | Today | No | Nothing is being learned yet. The advantage is workflow |
@@ -102,7 +104,7 @@ Until a rule is confirmed, checks that depend on it show as "Not checked" and no
 
 *\* Starting assumptions, to be tested with the first pilot customer.*
 
-## 5. Regulatory Exposure
+### 5. Regulatory Exposure
 
 **Regimes that apply:** EU AI Act (if there are EU customers or use), FCA rules (through the insurer), UK GDPR.
 
