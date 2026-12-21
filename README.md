@@ -21,7 +21,7 @@
 
 **What we're building, for whom, why now.**
 
-- **Product:** AI reads binder wordings and endorsements into rules that the insurer's underwriter confirms. Fixed rules (not AI) then check that each coverholder's system still enforces them, and PenSync helps fix whichever side is wrong before policies are bound outside authority.
+- **Product:** AI reads binder wordings and endorsements into rules that the insurer's underwriter confirms. PenSync's checker, which is ordinary code rather than AI, then compares each coverholder's system with those rules and flags any mismatch, and PenSync helps fix whichever side is wrong before policies are bound outside authority.
 - **Why Now:** Lloyd's sunset Blueprint Two (March 2026) and moved to step-by-step modernisation and common data standards, so no single central platform will close the binder-to-system gap soon; the FCA is reviewing MGA governance; CBAA is making binder terms machine-readable. Delegated authority is about 45% of Lloyd's premium.
 - **Cost of the Problem:** an MGA bound Lloyd's underwriters on the wrong basis of cover: over $8m in damages plus about $2m legal costs (Lockton, 2026); a $572,773 judgment against an agency (*Star Insurance v. A.M. Skier Agency*, 2009). Neither source names the cause, so these show what a breach can cost, not how often it happens.
 - **AI Value Archetype:** Oracle (surfaces hidden misalignment between the binder and the coverholder's system), with an Automator element (removes manual re-keying of binder terms).
