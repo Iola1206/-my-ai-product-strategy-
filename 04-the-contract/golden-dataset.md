@@ -93,8 +93,7 @@
    **Fix:** track how often one-click approvals are later corrected and how long approvals take; spot-check a monthly sample of one-click approvals against the binder.
 
 ## Sales test
-**_To do: one sentence, "Here's how we test our AI."_**
-Every PenSync release must pass a test set of real binder scenarios, including deliberate traps like missed endorsements and unenforced rules, and when it isn't sure, it says so instead of giving a false all-clear.
+**"Here's how we test our AI:** every release must pass 20 real-style binder cases, growing to about 150, including the tricky ones; a critical or high-severity failure blocks the release until we've found the cause, fixed it and added it as a new test, and every underwriter correction becomes a new test, so PenSync gets harder to fool over time."
 
 ## Confidence UX Design
 
