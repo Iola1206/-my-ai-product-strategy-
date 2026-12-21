@@ -124,7 +124,8 @@ Until a rule is confirmed, checks that depend on it show as "Not checked" and no
 - Every decision and system access logged
 - Only approved systems used
 - Insurers' binder terms kept separate
-- Coverholder consent before sharing facts about its system
+- Coverholder consent before sharing facts about its system.
+- **Data rights:** each insurer's binders, rules and corrections belong to that insurer and are never used to benefit another insurer. Only anonymised wording patterns can be shared, and only where contracts allow it.
 - **Third parties:** PenSync shares binder or coverholder data only with services the insurer has approved in its contract. This includes the AI provider used to read binders. That provider's Data Processing Agreement must forbid training on the data and limit how long it is kept. The insurer is told before PenSync changes AI provider.
 
 **Open item:** how long PenSync keeps binder terms after an insurer leaves. To be set by contract and legal advice on retention.
