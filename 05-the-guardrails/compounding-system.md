@@ -7,6 +7,7 @@
 | Network Intelligence | Anonymised binder wording patterns, plus facts about a coverholder's system setup where that coverholder has agreed. Never binder terms | Each new insurer starts with proven wording patterns and, for shared coverholders that agree, a known system setup | Y (by design) | Missing: designed, not yet live | **Starts when a second insurer joins.** Needs coverholder consent and contract terms in place first |
 
 **System health: Designed to compound, not yet active.** The loops go live in order: Recursive Learning with the first pilot, Cross-Domain Transfer with a second class of business, and Network Intelligence with a second insurer.
+Today, PenSync wins because it checks that a coverholder's system matches the binder before business is bound. Once real underwriters start correcting it, it will also win because each check builds on the last: it learns from corrections, carries that learning across classes of business, and shares patterns between insurers.
 
 | When | Does a 3-month freeze hurt? | Why |
 |---|---|---|
@@ -46,7 +47,7 @@ This policy works like a binder for the AI: what PenSync may do alone, what it m
 - read binder wordings and endorsements into rules
 - compare confirmed rules with coverholder system settings
 - flag discrepancies and block risks outside the binder
-- draft fixes and chaser emails
+- draft fixes, and pass flag details to the user's email tool for chaser emails
 
 **Excludes:**
 - Underwriting, pricing and claims decisions
@@ -70,7 +71,7 @@ This policy works like a binder for the AI: what PenSync may do alone, what it m
 | Share one insurer's binder terms with another | 🔴 Never | Confidential |
 | Change a binder term | 🔴 Never auto | Needs an agreed endorsement |
 | Stop flagging a rule because users dismiss it | 🔴 Never auto | PenSync must not learn to tolerate breaches |
-| Price or assess individual people | 🔴 Never | Outside scope. Needs legal advice before any change |
+| Accept, decline or price an individual policyholder's risk | 🔴 Never | That is underwriting, which stays with people. Needs legal advice before any change |
 
 ### Blocking Rule
 
@@ -101,11 +102,11 @@ Until a rule is confirmed, checks that depend on it show as "Not checked" and no
 
 *\* Starting assumptions, to be tested with the first pilot customer.*
 
-### 5. Regulatory Exposure
+## 5. Regulatory Exposure
 
-**REGIME THAT APPLY: (EU AI Act)
+**Regimes that apply:** EU AI Act (if there are EU customers or use), FCA rules (through the insurer), UK GDPR.
 
-**Risk tier :** Minimal. This is our own assessment, to be confirmed by legal. PenSync checks binder terms against systems. It does not price or assess people, or deal directly with policyholders.
+**Risk tier:** Minimal. This is our own assessment, to be confirmed by legal. PenSync checks binder terms against coverholder systems. It does not accept, decline or price individual policyholders' risks, or deal directly with policyholders.
 
 | Rules | How they apply |
 |---|---|
@@ -113,9 +114,17 @@ Until a rule is confirmed, checks that depend on it show as "Not checked" and no
 | FCA | No separate AI rules are planned, so existing ones apply. The insurer stays accountable, and PenSync supplies evidence |
 | UK GDPR | Applies where binders or risk records contain personal data |
 
-**Would change the tier:** using PenSync to price or assess individuals for life or health cover.
+**Would change the tier:** PenSync checks system settings against the binder. It does not decide whether to accept or price an individual policyholder's risk. If it ever did, for example under a binder covering health or personal accident, it could become high-risk under the EU AI Act and would need legal advice first.
 
-**Open item:** how long PenSync keeps binder terms after an insurer leaves. To be set by contract and legal advice on retention
+**Controls (planned for the first pilot):**
+- Human approval of every binder rule
+- Every decision and system access logged
+- Only approved systems used
+- Insurers' binder terms kept separate
+- Coverholder consent before sharing facts about its system
+- **Third parties:** PenSync shares binder or coverholder data only with services the insurer has approved in its contract. This includes the AI provider used to read binders. That provider's Data Processing Agreement must forbid training on the data and limit how long it is kept. The insurer is told before PenSync changes AI provider.
+
+**Open item:** how long PenSync keeps binder terms after an insurer leaves. To be set by contract and legal advice on retention.
 
 Sources: [EIOPA on AI in insurance](https://www.eiopa.europa.eu/eiopa-publishes-opinion-ai-governance-and-risk-management-2025-08-06_en) · [FCA approach to AI](https://www.fca.org.uk/firms/innovation/ai-approach)
 
@@ -127,6 +136,7 @@ Sources: [EIOPA on AI in insurance](https://www.eiopa.europa.eu/eiopa-publishes-
 | **Checker** (script) | Compare confirmed rules with the system, raise flags, block risks | Change a rule or release its own block | Insurer's DA oversight manager releases blocks |
 | **Drafter** (AI): system fixes | Draft a fix | Apply it | Coverholder |
 | **Email link** (partner tool) | Pass flag details to the user's email tool to draft a chaser | Send anything | Whichever party the email is from |
+
 **Memory:** short-term memory lasts for one binder check only. Long-term memory holds each insurer's confirmed rules, kept separate per insurer. Shared memory across insurers holds anonymised wording patterns only, plus coverholder system facts with consent. It never holds binder terms.
 
 **Chain:** if the Reader fails its golden dataset tests, its new rules are not used, and checks that depend on them show "Not checked".
@@ -185,14 +195,14 @@ PenSync's results always say what was checked, against which binder version and 
 | # | Workaround | Signal | Frequency | Relevance to PenSync | Decision |
 |---|---|---|---|---|---|
 | 1 | Pasting a binder and its endorsements into ChatGPT to ask "what changed?" | Capability gap | High (guess) | High | **Build** |
-| 2 | Using Copilot in Excel to compare the coverholder's settings with the binder limits | Workflow gap | High (guess) | High | **Build** |
+| 2 | Using Copilot in Excel to compare the coverholder's settings with the binder limits | Capability gap | High (guess) | High | **Build** |
 | 3 | Using AI to clean up bordereaux columns | Workflow gap | High (guess) | Low | **Ignore + monitor** |
 | 4 | Using AI to draft emails chasing a coverholder | Workflow gap | High (guess) | Medium | **Partner** |
 | 5 | Pasting a coverholder audit report into ChatGPT to find the main findings and any binder breaches | Workflow gap | Medium (guess) | Low | **Ignore + monitor** |
 
 **Total tools found:** 5 · **Tools after triage:** 2 build, 1 partner, 2 ignore · **Estimated hidden spend:** unknown, to measure in the pilot
 
-**Dominant signal:** workflow gap (4 of 5). Most of these show a missing step in how DA teams work, not something AI can't do.
+**Dominant signal:** workflow gap (3 of 5), with capability gap close behind (2 of 5). Both Build rows for PenSync's core job are capability gaps: nothing does this job for DA teams today.
 
 ### Action Plan
 
