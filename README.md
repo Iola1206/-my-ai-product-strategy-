@@ -22,15 +22,15 @@
 **What we're building, for whom, why now.**
 
 - **Product:** AI reads binder wordings and endorsements into rules that the insurer's underwriter confirms. Fixed rules (not AI) then check that each coverholder's system still enforces them, and PenSync helps fix whichever side is wrong before policies are bound outside authority.
-- **Why Now:** Lloyd's sunset Blueprint Two (March 2026), so no central fix is coming; the FCA is reviewing MGA governance; CBAA is making binder terms machine-readable. Delegated authority is about 45% of Lloyd's premium.
-- **Cost of the Problem:** an MGA bound Lloyd's underwriters on the wrong basis of cover: over $8m in damages plus about $2m legal costs (Lockton, 2026); a $572,773 judgment against an agency (*Star Insurance v. A.M. Skier Agency*, 2009). Neither source names the cause.
+- **Why Now:** Lloyd's sunset Blueprint Two (March 2026) and moved to step-by-step modernisation and common data standards, so no single central platform will close the binder-to-system gap soon; the FCA is reviewing MGA governance; CBAA is making binder terms machine-readable. Delegated authority is about 45% of Lloyd's premium.
+- **Cost of the Problem:** an MGA bound Lloyd's underwriters on the wrong basis of cover: over $8m in damages plus about $2m legal costs (Lockton, 2026); a $572,773 judgment against an agency (*Star Insurance v. A.M. Skier Agency*, 2009). Neither source names the cause, so these show what a breach can cost, not how often it happens.
 - **AI Value Archetype:** Oracle (surfaces hidden misalignment between the binder and the coverholder's system), with an Automator element (removes manual re-keying of binder terms).
 - **Vulnerability Scores:** Moat 3/5 · Data 2/5 · Platform 3/5 = 8/15 (realistic ceiling about 12/15)
 - **Top Risk:** Reading binders is becoming a commodity (ChatGPT, Copilot, CBAA), and platforms such as InsureEdge and Guidewire check authority within their own systems. PenSync wins where carriers and coverholders use *different* systems.
 - **Confidence:** M. The cost of breaches is documented; that coverholder system mismatches cause them is not yet tested.
 - **Prototype:** https://claude.ai/artifact/QK9fThfpWSKHoMRVyR8bpg
 - **Kill Criteria:**
-  - Fewer than 3 of 10 DA teams have seen a breach caused by wrong or out-of-date coverholder rules in the last two years
+  - Fewer than 3 of 10 DA teams have seen a breach or near miss caused by wrong or out-of-date coverholder rules in the last two years
   - AI rule reading stays below 90% accuracy on 20 test binders after two rounds of improvement
   - Most target coverholders share a platform with their carriers
   - Tools such as V7 Labs start checking risks against the registered binder directly
@@ -47,7 +47,7 @@
 - **Data Flywheel Score:** 10/20 at first pilot (target 15/20)
 - **Weakest Loop:** Network (2/5). A competitor with more customers (V7 Labs, an MGA platform) could win it first. Preference is also 2/5, but capped on purpose.
 - **Top Encroachment Threat:** Microsoft Copilot (Microsoft 365), with OpenAI (ChatGPT Enterprise) close behind. Many coverholders rate in Excel and many insurers already use Microsoft 365.
-- **Competitive Position:** most competitors check bordereaux after binding, or work where insurer and coverholder share one platform. PenSync checks before binding, across different systems.
+- **Competitive Position:** bordereaux tools (Brisc, Scrub AI, FurtherAI) check after binding; platforms (Guidewire, Novidea, InsureEdge) work where insurer and coverholder share one system; V7 Labs checks individual risks against DA terms. PenSync checks the coverholder's live system configuration against the confirmed binder, before binding, across different systems.
 - **Encroachment Defense:** Copilot checks a file; PenSync checks the current, confirmed binder, reaches beyond Excel and keeps the audit record. Pilot with coverholders who hold binders from several managing agents, so the network starts early.
 - **Vendor Portability:** Partial. Target: Ready before the first pilot (two providers pass the eval; switching is a configuration change).
 
@@ -68,6 +68,8 @@
 - **Break-even at:** about 119 connected coverholders (about 4% of Lloyd's 3,015), roughly 4 managing agents / insurers of 30 coverholders each.
 - **Stress Tests:** inference ×3 → 78.8% margin; AI provider +50% → 80.6%; integration upkeep ×2 → 65.8% per coverholder (69% for the example managing agent). The risk is integration, not AI.
 - **Labor Test:** a manual binder check takes an analyst about 2–3 days ($800–$1,200); PenSync checks continuously for $400 a month.
+- **Market Size:** about $14.5m a year from Lloyd's coverholder fees alone (3,015 × $400 × 12, our estimate); extra binders, UK MGAs and US MGAs are upside.
+- **Value Metrics:** control coverage (% of binder rules checked), discrepancies caught before binding (including near misses), and analyst hours saved. To agree with pilot customers.
 
 → Details: [`03-the-margin/`](03-the-margin/)
 
@@ -83,6 +85,7 @@
 - **Confidence UX:** Three tiers: confident (shown with its source clause), uncertain ("Please confirm", the underwriter decides), not confident (blocked and sent to the underwriter). Never a false "all clear".
 - **HITL Architecture:** A person steps in for any discrepancy, every new binder or endorsement reading (one-click approval when confident), and any reliability alarm. Corrections become golden dataset tests, so more readings reach one-click approval over time; the underwriter still confirms every new rule.
 - **Failure Mode Coverage:** Hallucination above 1% rolls back to the last good version. Accuracy below 90% on a clause type moves it to full underwriter review. Out-of-date data shows "Not checked: data out of date".
+- **False Blocks and Availability:** target below 2% false blocks (risks blocked that were within authority). If PenSync is unavailable, binding isn't stopped: affected checks show "Not checked" and the insurer is told. Availability target 99.5% in business hours.
 
 → Details: [`04-the-contract/`](04-the-contract/)
 
@@ -101,6 +104,7 @@
 - **Shadow AI Audit (user-side):** 5 workarounds found: 2 build, 1 partner, 2 ignore. Hidden spend unknown, to measure in the pilot.
 - **Agent Boundaries:** The AI Reader suggests rules; only the insurer's authorised underwriter puts one into use. A script, not AI, checks the coverholder's system.
 - **Regulatory Exposure:** UK GDPR, FCA rules (through the insurer), EU AI Act if there are EU customers. Risk tier: minimal (own assessment, to be confirmed by legal).
+- **Data Rights:** each insurer's binders, rules and corrections are never used to benefit another insurer; only anonymised wording patterns are shared, where contracts allow.
 
 → Details: [`05-the-guardrails/`](05-the-guardrails/)
 
