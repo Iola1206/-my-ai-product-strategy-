@@ -106,7 +106,8 @@ The safety net is there for accuracy as much as cost: a wrong authority term cou
 
 **Labor test:** a manual check of one binder against the coverholder's system takes an analyst about 2–3 days at $400+ a day ($800–$1,200), and in practice often isn't done in full. PenSync checks continuously for $400 a month, so the price passes the labor test and is probably low, which supports the penetration strategy. The bigger comparison is the cost of a risk written outside authority: claims the syndicate may have to pay, remediation, and notifying Lloyd's. (Analyst time and day rate are estimates to confirm with practitioners.)
 
-**Proof:** each mismatch caught is recorded as a chain: what the mismatch was, the value at stake, and how much earlier it was caught than the bordereau would have shown it (shifting the check left, to before binding). Reported as one headline: "In 6 months, PenSync stopped £X of exposure being written outside authority, across Y mismatches, each caught an average of Z weeks before the bordereau would have shown it." Value is reported as exposure, not guaranteed loss, using a measure agreed with founding customers at the start.
+**Proof:** each mismatch caught is recorded as a chain: what the mismatch was, the value at stake, and how much earlier it was caught than the bordereau would have shown it (shifting the check left, to before binding). Reported as one headline: "In 6 months, PenSync stopped $
+X of exposure being written outside authority, across Y mismatches, each caught an average of Z weeks before the bordereau would have shown it." Value is reported as exposure, not guaranteed loss, using a measure agreed with founding customers at the start.
 
 ## Stress Tests
 
