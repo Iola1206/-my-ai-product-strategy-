@@ -89,9 +89,9 @@ The strategy was evaluated with the course AI Bet Evaluator in Claude and ChatGP
 
 ## Board Pitch
 
-https://htmlpreview.github.io/?https://github.com/Iola1206/-my-ai-product-strategy-/blob/main/06-the-pitch/pensync-board-pitch.html
-
 *Audience: external board / investors.*
+
+https://htmlpreview.github.io/?https://github.com/Iola1206/-my-ai-product-strategy-/blob/main/06-the-pitch/pensync-board-pitch.html
 
 **Thesis (1 sentence):**
 Insurers delegating authority through Lloyd's can't see whether each coverholder's system actually matches the binder, and PenSync checks every coverholder's system against the confirmed binder before a risk is bound, so breaches are caught before they happen instead of being found in the bordereaux months later.
