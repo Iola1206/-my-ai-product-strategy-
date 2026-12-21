@@ -112,6 +112,8 @@
 
 ## The Pitch (M6)
 
+https://htmlpreview.github.io/?https://github.com/Iola1206/-my-ai-product-strategy-/blob/main/06-the-pitch/pensync-board-pitch.html
+
 **How you get this funded, shipped, and adopted.**
 
 - **Thesis:** "Today, the insurer gets an email saying it's done. With PenSync, it can see that it's done." PenSync catches mismatches between the binder and the coverholder's system before a risk is bound.
