@@ -109,6 +109,16 @@ The safety net is there for accuracy as much as cost: a wrong authority term cou
 **Proof:** each mismatch caught is recorded as a chain: what the mismatch was, the value at stake, and how much earlier it was caught than the bordereau would have shown it (shifting the check left, to before binding). Reported as one headline: "In 6 months, PenSync stopped $
 X of exposure being written outside authority, across Y mismatches, each caught an average of Z weeks before the bordereau would have shown it." Value is reported as exposure, not guaranteed loss, using a measure agreed with founding customers at the start.
 
+**Value metrics (to agree with pilot customers):**
+
+| Metric | What we measure |
+|---|---|
+| Control coverage | % of active binder rules checked against the coverholder's system |
+| Detection effectiveness | Genuine discrepancies caught before binding, including near misses |
+| Operational efficiency | Analyst hours spent on manual checks and remediation, before vs after |
+
+We don't present the breach cases ($8m+, $572,773) as expected savings: they show what a breach can cost, not how often it happens.
+
 ## Stress Tests
 
 Base case: gross margin 81.3% (revenue $400, total cost $75 per coverholder per month).
@@ -173,3 +183,13 @@ PenSync is a new product, so "before" is the default we rejected: PenSync priced
 Connection support for each coverholder is already in the $75.
 
 **All fixed costs are assumptions** to check before a real funding decision.
+
+### Market size (rough estimate)
+
+| Market | Sum | Per year |
+|---|---|---|
+| Lloyd's coverholders, coverholder fee only | 3,015 × $400 × 12 | about $14.5m |
+| Extra binders | Not yet estimated: coverholders often hold binders from several managing agents | Upside |
+| UK MGAs outside Lloyd's (350+) and the US MGA market | Not yet estimated | Upside |
+
+**Our estimate**, not sourced market research. The Lloyd's figure alone covers break-even (119 coverholders is about 4% of it) many times over, but it's a focused market, so growth beyond Lloyd's matters.
