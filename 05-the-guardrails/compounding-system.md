@@ -46,7 +46,7 @@ This policy works like a binder for the AI: what PenSync may do alone, what it m
 
 ### 1. Scope
 
-**Covers:** AI features in PenSync that:
+**Covers:** PenSync's AI features and the automated checks that use them:
 - read binder wordings and endorsements into rules
 - compare confirmed rules with coverholder system settings
 - flag discrepancies and block risks outside the binder
