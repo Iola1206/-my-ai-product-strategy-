@@ -79,16 +79,24 @@ ChatGPT and Copilot aren't on the grid: they read binders but don't check system
 
 ### 2. Vertical Competitor
 **Attacker:** V7 Labs (V7 Go).
+
 **Vector:** already used in the Lloyd's market to read binders and check bound risks against delegated authority parameters before binding. Adding "compare the coverholder's system rules with the binder" is a small step, and it already has customers across many insurers, so its network loop starts ahead of PenSync's.
+
 **Time-to-threat:** 6-12 months.
+
 **% of value at risk (estimate):** 40-50%. *Judgement, not sourced.* Reasoning: it sells to the same buyer (the DA team), checks against the same binder, and would collect the same correction data, so if it added a system-alignment check it would contest most of PenSync's value. Not all, because it would still need connections into each coverholder's system. Note: what we know of V7's DA work comes mainly from its own marketing content.
+
 **What data they have that we don't:** binders already read and checked for many Lloyd's market customers, plus their users' corrections, so their extraction accuracy and breach patterns start ahead of ours. What they don't have: coverholders' live system rules and the resolution history of mismatches.
 
 ### 3. Adjacent Expansion
 **Attacker:** MGA platforms (Guidewire, Novidea, Damco InsureEdge), helped by CBAA and the DA Core Data Record. Also Charles Taylor InsureTech, whose Tide and Authority Hub already hold bordereaux and binder data.
+
 **Vector:** take in machine-readable binder terms natively and enforce them in their own rating and issuance, then offer connectors or a coverholder portal to bring coverholders on other systems in.
+
 **Time-to-threat:** 12-24 months. CBAA final wordings and the data model are due in 2026, and adoption across the market will take longer.
+
 **% of value at risk (estimate):** 30-40%, meaning the share of insurer-coverholder pairs that might end up on one shared platform within 2-3 years. *Judgement: no published figure exists.* Evidence that it's a minority:
+
 - Lloyd's had 57 managing agents but over 3,000 approved coverholders at the end of 2025 ([Lloyd's](https://www.lloyds.com/about-lloyds/what-is-lloyds/the-lloyds-market); coverholder count as cited by [V7 Labs](https://www.v7labs.com/blog/delegated-authority-insurance) from the Lloyd's 2025 Annual Report), spread across many countries, so each managing agent deals with dozens of coverholders.
 - A Lloyd's coverholder may hold binding authority agreements with several different managing agents ([Lloyd's coverholder guidance](https://www.lloyds.com/market-resources/delegated-authorities/coverholders/welcome)), so it can't run each insurer's platform.
 - Delegated business still flows through bordereaux files, inboxes and spreadsheets with manual reconciliation ([Deloitte](https://www.deloitte.com/ca/en/Industries/insurance/perspectives/intake-commercial-insurance-scaling-people-fixing-problem.html)), which suggests mixed systems are the norm.
