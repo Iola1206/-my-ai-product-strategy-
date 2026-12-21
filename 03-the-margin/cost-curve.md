@@ -151,6 +151,24 @@ PenSync is a new product, so "before" is the default we rejected: PenSync priced
 
 **In market terms:** Lloyd's had 3,015 approved coverholders and 57 managing agents at 31 December 2025 ([Lloyd's](https://www.lloyds.com/about-lloyds/what-is-lloyds/lloyds-market)). 119 coverholders is about 4% of Lloyd's coverholders, or 2–3 managing agents of average size (about 53 coverholders each). Lloyd's coverholders are worldwide, so the UK share is smaller.
 
-**How:** fixed costs of about $38,500 a month (product lead $11,000, engineer $12,000, half-time customer support $3,000, sales and account management $10,000, security and compliance about $1,000, insurance, legal and tools about $1,500), divided by $325 profit per coverholder a month ($400 − $75). Connection support for each coverholder is already in the $75.
+**How:**
+
+| Fixed monthly cost | Amount |
+|---|---|
+| Product lead | $11,000 |
+| Engineer | $12,000 |
+| Customer support (half-time) | $3,000 |
+| Sales and account management | $10,000 |
+| Security and compliance | about $1,000 |
+| Insurance, legal and tools | about $1,500 |
+| **Total fixed costs** | **about $38,500** |
+
+| Break-even sum | |
+|---|---|
+| Profit per coverholder a month | $325 ($400 − $75) |
+| Fixed costs ÷ profit per coverholder | $38,500 ÷ $325 |
+| **Coverholders needed to break even** | **about 119** |
+
+Connection support for each coverholder is already in the $75.
 
 **All fixed costs are assumptions** to check before a real funding decision.
