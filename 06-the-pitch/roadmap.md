@@ -2,28 +2,79 @@
 
 ## Roadmap
 
-### Horizon 1 — Now (0-3 months)
-*Quick wins. Ship with existing capabilities.*
+PenSync is managed as a sequence of **evidence gates**, not a feature roadmap: each horizon has to prove something before the next is funded. Horizons are stretched from the course defaults because insurers buy slowly; the roadmap is still reviewed monthly.
 
-| Initiative | Metric | Confidence |
-|-----------|--------|-----------|
-| | | H / M / L |
-| | | H / M / L |
+**Critical evidence chain:** PEN-1 prove the problem → PEN-9 prove the connection → PEN-10 prove the value in a live pilot → PEN-11 prove willingness to pay.
 
-### Horizon 2 — Next (3-9 months)
-*Bets. Requires new capabilities or integrations.*
+### Horizon 1 — Ship (0–4 weeks)
+*High confidence. Uses what exists today. Earns the right to fund H2.*
 
-| Initiative | Metric | Confidence |
-|-----------|--------|-----------|
-| | | H / M / L |
-| | | H / M / L |
+| Initiative | Strategy Component | Why it ships now | Confidence |
+|---|---|---|---|
+| PEN-1 Practitioner interviews: 10 managing agent DA teams, 10 coverholders, 5 DA technology specialists; ask them to show the current process | Bet | Cheap and fast; tests kill criterion 1; everything else depends on it | H |
+| PEN-2 Pricing questions in the interviews ($400 per coverholder vs a platform fee) | Margin | Rides on PEN-1 at no extra cost; first willingness-to-pay signal | H |
+| PEN-3 Prototype: read a sample coverholder Excel rating sheet and flag a planted mismatch | Bet | Extends the existing prototype; shows the full chain to interviewees | H |
+| PEN-18 Go-to-market: outreach to DA practitioners on LinkedIn and one channel partner conversation (e.g. a DA consultancy) | Bet | Builds the route to buyers and recruits interviewees for PEN-1 | M |
+| PEN-4 Legal review: risk tier, liability for misses and wrong blocks, data rights, retention | Guardrails | Must start now to be ready before any pilot contract | M |
+| PEN-5 Adopt the incident playbook | Guardrails | Already written; adopting it is a decision, not a build | H |
+| PEN-13 Structured reason codes for underwriter corrections | Guardrails | Small design change; needed from day one of the pilot so the learning loop works | H |
+| PEN-6 Provider switch layer; two AI providers pass the golden dataset | Moat | Uses the existing golden dataset; kill switch "Ready" before the pilot | M |
 
-### Horizon 3 — Bet (9-18 months)
-*Moonshots. High uncertainty, high potential.*
+**H1 kill criteria:** fewer than 3 of 10 DA teams have seen a breach or near miss caused by wrong coverholder rules (PEN-1); fewer than 3 of 10 managing agents show credible willingness to pay around $400 (PEN-2); the prototype can't reliably find the planted mismatch and show the source clause and system setting (PEN-3).
 
-| Initiative | Metric | Confidence |
-|-----------|--------|-----------|
-| | | H / M / L |
+### Horizon 2 — Validate (3–6 months)
+*Medium confidence. Each bet has a named hypothesis and a kill criterion. Starts only if H1 passes. Run PEN-9 and PEN-7 first; start the pilot only when both pass.*
+
+| Initiative | Strategy Component | Hypothesis | Kill Criteria | Confidence |
+|---|---|---|---|---|
+| PEN-9 Connector test on the two most common coverholder systems | Moat | PenSync can read coverholder authority settings at an affordable cost | If we can't read either system by week 6, or one connector costs more than 2× the $62 upkeep, we stop | L |
+| PEN-7 20-binder accuracy test on real or expert-labelled binders | Contract | AI reads real binders accurately enough for one-click approval | If accuracy is below 90% after two rounds by week 8, we stop | M |
+| PEN-8 Grow the golden dataset to about 150 cases, with independent expert review | Contract | Expert-labelled cases can define "good" reliably | If expert reviewers agree on fewer than 90% of labels by week 10, we rethink the clause types | M |
+| PEN-10 Pilot: one managing agent on property, with coverholders shared across managing agents | Bet | Real mismatches or near misses exist and PenSync catches them before binding | If no genuine mismatch or near miss is caught in the first 8 weeks, we stop | M |
+| PEN-11 Two paid pilot commitments | Margin | Managing agents will pay about $400 per coverholder | If we don't have one paid commitment by week 12, we re-price or stop | L |
+| PEN-12 False-block and availability monitoring (below 2% false blocks, 99.5% availability) | Contract | Blocking helps more than it disrupts | If false blocks stay above 5% for 4 weeks, blocking becomes warn-only | M |
+
+### Horizon 3 — Explore (6–12 months)
+*Low confidence. Small experiments. Each needs something to be true first.*
+
+| Initiative | Strategy Component | What must be true first | Confidence |
+|---|---|---|---|
+| PEN-14 Second class of business (e.g. marine cargo): Cross-Domain Transfer loop | Guardrails | The property pilot works, accuracy holds at 93%, and the new class's wording is in the golden dataset | M |
+| PEN-15 Second insurer joins: Network Intelligence loop | Moat | Pilot results to show, coverholder consent to share system facts, contracts in place | L |
+| PEN-17 Beyond Lloyd's: UK MGAs and the US MGA market | Margin | Lloyd's unit economics proven; demand and integration costs confirmed in the new markets | L |
+| PEN-16 Read binder terms from CBAA data (parked as a watch item) | Moat | The market actually uses CBAA data, and it improves reliability or cost over reading PDFs | L |
+
+**Unmapped:** none. Every initiative supports a strategy component.
+
+**If budget is cut:** protect PEN-15 (second insurer), because the network loop is the moat. Park PEN-16 until the market adopts CBAA.
+
+---
+
+## AI Evaluation
+
+The strategy was evaluated with the course AI Bet Evaluator in Claude and ChatGPT (December 2026), then improved and re-assessed.
+
+| Dimension | Claude | ChatGPT | After fixes |
+|---|---|---|---|
+| Bet Validation | 2 | 2 | 2 |
+| Capability | 2 | 3 | 2–3 |
+| Impact | 3 | 3 | 3+ |
+| Defensibility | 3 | 3 | 3 |
+| Pricing | 3 | 3 | 3 |
+| Trust & Reliability | 4 | 4 | 4+ |
+| Governance & Scale | 3 | 3 | 3+ |
+| Gap Identification | 2 | 2 | 2 |
+| **Overall** | **3** | **3** | **3** |
+
+**Both agreed:** fund a validation phase, not a full build. Trust & Reliability is the strongest area; customer evidence is the weakest.
+
+**Biggest risk:** the problem may be real in theory but not frequent or costly enough in practice, or coverholders may not let PenSync into their systems.
+
+**Fixed after evaluation:** softer Blueprint Two wording; precise positioning against V7 Labs; near misses added to kill criterion 1; market size, value metrics, false-block and availability targets, and data rights added.
+
+**Can only be fixed with evidence:** customer validation, willingness to pay and real connections. These are H1 and H2 above.
+
+---
 
 ## Board Pitch
 
@@ -44,6 +95,6 @@
 ## M1 Baseline vs. Now
 *Your 3-sentence AI strategy from Module 1 vs. what you'd say now:*
 
-**M1 baseline:**
+**M1 baseline:** We bet that coverholders' systems fall out of line with the binder often enough to cause costly breaches, and that delegated authority teams will use a carrier-owned source of truth that checks every coverholder system against the current binder. AI was the overall checker, and the moat was the resolution history. V7 Labs and the platforms were seen as the main threat.
 
-**Now:**
+**Now:** The bet is the same, but sharper: prevention before binding, where insurer and coverholder use different systems. AI only reads the binder, confirmed by an underwriter; fixed rules do the checking and flagging, and the moat is connections into both systems plus underwriter corrections. Microsoft Copilot is the biggest threat, and the plan is managed as evidence gates: prove the problem, the connection, the value and the price before expanding.
