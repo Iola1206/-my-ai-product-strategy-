@@ -89,6 +89,8 @@ The strategy was evaluated with the course AI Bet Evaluator in Claude and ChatGP
 
 ## Board Pitch
 
+https://htmlpreview.github.io/?https://github.com/Iola1206/-my-ai-product-strategy-/blob/main/06-the-pitch/pensync-board-pitch.html
+
 *Audience: external board / investors.*
 
 **Thesis (1 sentence):**
