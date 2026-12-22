@@ -28,7 +28,7 @@
 - **Vulnerability Scores:** Moat 3/5 · Data 2/5 · Platform 3/5 = 8/15 (realistic ceiling about 12/15)
 - **Top Risk:** Reading binders is becoming a commodity (ChatGPT, Copilot, CBAA), and platforms such as InsureEdge and Guidewire check authority within their own systems. PenSync wins where carriers and coverholders use *different* systems.
 - **Confidence:** M. The cost of breaches is documented; that coverholder system mismatches cause them is not yet tested.
-- **Prototype:** https://claude.ai/artifact/QK9fThfpWSKHoMRVyR8bpg
+- **Prototype:** https://claude.ai/artifact/QK9fThfpWSKHoMRVyR8bpg (updated December 2026: a guided demo where AI reads the binder, the underwriter confirms, PenSync's checker compares each coverholder's system, and risks are checked before binding)
 - **Kill Criteria:**
   - Fewer than 3 of 10 DA teams have seen a breach or near miss caused by wrong or out-of-date coverholder rules in the last two years
   - AI rule reading stays below 90% accuracy on 20 test binders after two rounds of improvement
