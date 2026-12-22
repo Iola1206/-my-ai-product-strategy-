@@ -25,6 +25,10 @@ We bet that coverholders' systems fall out of line with the binder often enough 
 ## Updated for Module 6 (December 2026)
 The prototype now follows the strategy as it stands at the pitch, not the Module 1 idea. Same link. It is a guided four-step demo:
 
+![PenSync prototype, December 2026: binder read and confirmed, a coverholder's Excel sheet compared with the binder, and risks checked before binding](pensync-prototype-dec-2026.png)
+
+The four steps:
+
 1. **Read the binder.** AI reads a sample binder and Endorsement 2 into rules, each with its source clause and a confidence label. The reviewer confirms each rule, corrects it (typed value, reason code and optional note; the AI offers other possible readings), or refers anything unsure to the insurer's authorised underwriter. Confirmed rules can be undone and corrected.
 2. **Compare systems.** PenSync's checker, which is ordinary code rather than AI, compares each coverholder's system with the confirmed rules. A connection view shows the insurer's system, PenSync and the coverholder's system side by side. One coverholder is an Excel rating sheet with a planted mismatch (PEN-3), and one shows "Not checked: data out of date".
 3. **Check a risk before binding.** Risks are checked against the confirmed binder before they are bound: one can be bound, one is blocked (outside the binder), and one is blocked because PenSync can't check it, then released by the DA manager as a false block. While a rule is with the insurer's underwriter, risks are still bound if they are within authority on every possible reading of that rule.
